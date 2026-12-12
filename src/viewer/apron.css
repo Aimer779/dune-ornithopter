@@ -1,0 +1,640 @@
+/* On the ground the two rows share the viewport's safe edges. The flight HUD
+   and course retain their own in-air positions. */
+body:not([data-apron]) :is(.brand, .apron, #checkToggle, #checks),
+body[data-apron] #camera {
+  display: none;
+}
+body[data-apron] {
+  --pad: clamp(16px, 4vw, 90px);
+  --rise: calc(clamp(18px, min(4vw, 6vh), 86px) + var(--safe-bottom));
+  --top: calc(clamp(16px, min(3vw, 4.25vh), 62px) + var(--safe-top));
+  --tool: clamp(14px, 1.35vw, 20px);
+  --caption: clamp(12px, 1.19vw, 18px);
+  --space: clamp(16px, 2.25vw, 36px);
+  --tile: clamp(68px, 6.95vw, 145px);
+}
+body[data-apron]:not([data-contrast]) .shade {
+  background: linear-gradient(
+    #14100dd6,
+    #1d140e75 13%,
+    transparent 34%,
+    transparent 63%,
+    #17130e30 71%,
+    #110f0ce6
+  );
+}
+body[data-apron] header,
+body[data-apron] #flightHud {
+  position: absolute;
+  left: var(--left);
+  right: var(--right);
+  color: var(--ink);
+  text-shadow: var(--text-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+body[data-apron] header {
+  top: var(--top);
+  bottom: auto;
+}
+.brand,
+body[data-apron] .flightMenu {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  gap: clamp(10px, 1.18vw, 22px);
+  white-space: nowrap;
+}
+.brand svg {
+  color: var(--amber);
+  width: clamp(40px, 4.95vw, 96px);
+  height: auto;
+  aspect-ratio: 54/44;
+  stroke: none;
+  filter: drop-shadow(0 2px 5px #160e0054);
+}
+.brand h1 {
+  font-weight: 600;
+  font-size: clamp(18px, 1.78vw, 36px);
+  line-height: 1.35;
+  letter-spacing: 0.1em;
+}
+.brand small {
+  display: block;
+  margin-top: 3px;
+  font: 500 clamp(11px, 0.94vw, 19px)/1.2 var(--num);
+  letter-spacing: 0.135em;
+  color: var(--amber);
+}
+body[data-apron] .flightMenu {
+  position: relative;
+  gap: calc(2 * var(--space));
+}
+body[data-apron] :is(#pauseFlight, #checkToggle, #camChoices, #guide) {
+  position: relative;
+  inset: auto;
+  height: 44px;
+  min-height: 44px;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  gap: clamp(6px, 0.68vw, 12px);
+  font-size: var(--tool);
+  line-height: 1.25;
+  letter-spacing: 0.025em;
+  text-shadow: var(--text-shadow);
+}
+body[data-apron] :is(#pauseFlight, #camChoices, #guide, #checkToggle) svg {
+  width: 1.2em;
+  height: 1.2em;
+  filter: drop-shadow(0 1px 4px #24160855);
+}
+body[data-apron] :is(#camChoices, #checkToggle) svg:last-child {
+  width: 1em;
+  height: 1em;
+  transition: transform 0.16s;
+}
+#checkToggle[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+body[data-apron] #pauseFlight:before {
+  content: '';
+  position: absolute;
+  right: calc(100% + var(--space));
+  width: 1px;
+  height: 1.22em;
+  background: #fff2d74d;
+}
+body[data-apron] #checkToggle {
+  color: #f0e1cb;
+  font-size: max(13px, calc(var(--tool) * 0.94));
+}
+#checkToggle svg:first-child {
+  color: var(--gold);
+}
+#checkToggle[data-pending] svg path {
+  display: none;
+}
+body[data-apron] :is(#checkToggle, #pauseFlight, #camChoices, #guide):is(:hover, [aria-expanded='true']),
+body[data-apron] #checkToggle[data-pending] {
+  color: var(--gold);
+}
+#checks,
+body[data-apron] #cameraPick {
+  position: absolute;
+  display: grid;
+  background: #1d1c19fa;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 10px 40px #130d074d;
+  pointer-events: auto;
+  text-shadow: none;
+}
+#checks {
+  right: 0;
+  top: calc(100% + 12px);
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  padding: 14px 5px;
+  margin: 0;
+  text-align: center;
+  line-height: 1.35;
+}
+#checks div + div {
+  border-left: 1px solid var(--line);
+}
+#checks dt {
+  font-size: var(--caption);
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+#checks dd {
+  margin: 6px 0 0;
+  font-size: var(--tool);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+#checks dd:not([data-pending]):after {
+  content: '';
+  width: 0.6em;
+  height: 0.3em;
+  border: solid var(--amber);
+  border-width: 0 0 1.5px 1.5px;
+  transform: translateY(-0.08em) rotate(-45deg);
+}
+#checkSummary {
+  min-width: 4.1em;
+}
+#checks dd[data-pending] {
+  color: var(--gold);
+}
+
+/* The picker spans the whole group, including the takeoff button. */
+body[data-apron] #flightHud {
+  bottom: var(--rise);
+}
+.apron h2 {
+  font:
+    400 clamp(38px, 4.56vw, 98px)/1.14 'Songti SC',
+    SimSun,
+    'STSong',
+    serif;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+  margin-left: -0.04em;
+}
+.apron p {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin-top: 9px;
+  font-size: var(--caption);
+  color: var(--gold);
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+.apron p span[aria-hidden] {
+  font-family: var(--num);
+  opacity: 0.7;
+}
+body[data-apron] #flightControls {
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: clamp(22px, 3.3vw, 58px);
+}
+body[data-apron] .actions {
+  order: -1;
+  gap: var(--space);
+}
+body[data-apron] .cameraline {
+  position: static;
+}
+body[data-apron] #camChoices {
+  margin-left: 0;
+}
+body[data-apron] #camChoices span {
+  min-width: 4.12em;
+  text-align: left;
+}
+body[data-apron] #primary {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  min-width: clamp(156px, 17.5vw, 300px);
+  height: clamp(52px, 5.25vw, 66px);
+  gap: 1em;
+  padding: 0 clamp(16px, 2vw, 33px);
+  font-size: clamp(16px, 1.64vw, 27px);
+  letter-spacing: 0.045em;
+}
+body[data-apron] :is(header, #flightControls) kbd {
+  font: 500 clamp(12px, 1.08vw, 17px)/1 var(--num);
+  border-color: #fff3df77;
+  padding: 0.3em 0.36em;
+  background: #18141044;
+  min-width: 1.7em;
+  opacity: 1;
+  text-shadow: none;
+}
+body[data-apron] #flightControls #primary kbd {
+  font: 500 var(--caption)/1 var(--body);
+  border-color: #49331c99;
+  background: none;
+  padding: 0.33em 0.45em;
+}
+body[data-apron] #cameraPick {
+  bottom: calc(100% + 16px);
+  right: 0;
+  left: auto;
+  width: 100%;
+  min-width: 334px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(4px, 0.52vw, 10px);
+  padding: clamp(5px, 0.55vw, 10px);
+}
+body[data-apron] #cameraPick button {
+  position: relative;
+  justify-content: flex-start;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  height: var(--tile);
+  min-width: 0;
+  padding: 0 0 0.51em 0.62em;
+  font-size: var(--caption);
+  line-height: 1.32;
+  letter-spacing: 0.025em;
+  border-radius: 2px;
+  border: 1px solid #ebdaa63d;
+  text-shadow: 0 1px 4px #160c03;
+}
+body[data-apron] #cameraPick button:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(transparent 31%, #100e0bf5),
+    var(--shot) center/cover;
+  opacity: 0.8;
+}
+body[data-apron] #cameraPick button:is([aria-pressed='true'], :hover):before {
+  opacity: 1;
+}
+body[data-apron] #cameraPick button[aria-pressed='true'] {
+  border-color: var(--amber);
+  color: var(--gold);
+}
+body[data-apron] #cameraPick button[aria-pressed='true']:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px var(--amber);
+}
+body[data-apron] #cameraPick button:focus-visible {
+  outline-offset: 0;
+}
+body[data-apron] #flightControls #cameraPick kbd {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  border: 0;
+  border-radius: 2px;
+  padding: 0.25em;
+  font-size: clamp(11px, 0.96vw, 16px);
+  background: #1c1711d9;
+  color: var(--ink);
+}
+body[data-apron] #flightControls #cameraPick button[aria-pressed='true'] kbd {
+  background: var(--amber);
+  color: #241b0e;
+}
+body[data-apron] #cameraPick:not([hidden]) [data-camera='orbit'] {
+  --shot: url('./viewpoints/orbit.webp');
+}
+body[data-apron] #cameraPick:not([hidden]) [data-camera='chase'] {
+  --shot: url('./viewpoints/chase.webp');
+}
+body[data-apron] #cameraPick:not([hidden]) [data-camera='inside'] {
+  --shot: url('./viewpoints/inside.webp');
+}
+body[data-apron] #cameraPick:not([hidden]) [data-camera='wing'] {
+  --shot: url('./viewpoints/wing.webp');
+}
+body[data-apron] #cameraPick:not([hidden]) [data-camera='tower'] {
+  --shot: url('./viewpoints/tower.webp');
+}
+
+body[data-apron] #message {
+  bottom: calc(var(--rise) + clamp(90px, 7.9vw, 165px));
+  max-width: calc(100vw - var(--left) - var(--right));
+  width: max-content;
+  top: auto;
+  white-space: normal;
+}
+body[data-apron]:has(#camChoices[aria-expanded='true']) :is(#joysticks, #message) {
+  visibility: hidden;
+}
+
+body[data-apron] #joysticks {
+  bottom: calc(var(--rise) + max(97px, 8vw));
+}
+@media (max-width: 1100px) {
+  body[data-apron] {
+    --space: 18px;
+    --tool: 14px;
+  }
+  .apron h2 {
+    font-size: clamp(34px, 4.7vw, 50px);
+  }
+}
+@media (max-width: 855px), (max-height: 570px) {
+  body[data-apron] {
+    --tool: 13px;
+    --space: 16px;
+    --caption: 12px;
+    --tile: clamp(54px, 11.8vh, 65px);
+  }
+  .brand svg {
+    width: 40px;
+  }
+  .brand small {
+    font-size: 11px;
+    letter-spacing: 0.09em;
+  }
+  .brand h1 {
+    font-size: 17px;
+  }
+  .apron h2 {
+    font-size: clamp(29px, 4.65vw, 39px);
+  }
+  .apron p {
+    letter-spacing: 0.07em;
+    margin-top: 5px;
+    gap: 0.76em;
+  }
+  body[data-apron] #flightControls {
+    gap: 22px;
+  }
+  body[data-apron] #primary {
+    min-width: 135px;
+    font-size: 16px;
+    height: 48px;
+    padding: 0 15px;
+  }
+  body[data-apron] #cameraPick {
+    bottom: calc(100% + 10px);
+  }
+  body[data-apron] #cameraPick button {
+    padding-left: 0;
+    justify-content: center;
+  }
+  body[data-apron] #checkToggle {
+    font-size: 13px;
+  }
+  body[data-apron] #message {
+    bottom: calc(var(--rise) + 70px);
+  }
+}
+@media (max-width: 950px), (pointer: coarse) {
+  body[data-apron] #primary {
+    justify-content: center;
+  }
+}
+@media (max-width: 720px) {
+  body[data-apron] #flightControls {
+    gap: 16px;
+  }
+  body[data-apron] #primary {
+    min-width: 116px;
+    padding: 0 14px;
+  }
+  body[data-apron] .flightMenu {
+    gap: 24px;
+  }
+  body[data-apron] #pauseFlight:before {
+    right: calc(100% + 12px);
+  }
+}
+@media (pointer: coarse) {
+  body[data-apron] #pauseFlight kbd {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  body[data-apron] {
+    --top: calc(var(--safe-top) + 12px);
+    --rise: calc(var(--safe-bottom) + 16px);
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand small,
+  body[data-apron] #pauseFlight span,
+  body[data-apron] #pauseFlight:before {
+    display: none;
+  }
+  .brand h1 {
+    font-size: clamp(15px, 3.5vw, 18px);
+    letter-spacing: 0.06em;
+  }
+  .brand svg {
+    width: 32px;
+  }
+  body[data-apron] #pauseFlight {
+    width: 44px;
+    margin-right: -10px;
+  }
+  body[data-apron] #pauseFlight svg {
+    width: 21px;
+    height: 21px;
+  }
+  body[data-apron] .flightMenu {
+    gap: 8px;
+  }
+  #checks {
+    top: calc(100% + 6px);
+    padding: 10px 5px;
+    width: 250px;
+  }
+  .apron h2 {
+    font-size: clamp(29px, 6.5vw, 37px);
+  }
+  body[data-apron] #cameraPick {
+    left: auto;
+    min-width: 0;
+    width: calc(100vw - var(--left) - var(--right));
+    bottom: calc(100% + 10px);
+    gap: 4px;
+    padding: 5px;
+  }
+  body[data-apron] #primary {
+    min-width: 108px;
+    font-size: 15px;
+    min-height: 44px;
+  }
+  body[data-apron] #camChoices {
+    min-width: 44px;
+  }
+}
+@media (max-width: 640px) and (min-height: 481px) {
+  body[data-apron] #flightHud {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px 6px;
+  }
+  body[data-apron] #flightControls {
+    display: contents;
+  }
+  body[data-apron] .actions {
+    grid-area: 1 / 1 / 2 / 3;
+    position: relative;
+    justify-content: space-between;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .apron {
+    grid-area: 2 / 1;
+  }
+  body[data-apron] #drive {
+    grid-area: 2 / 2;
+  }
+  body[data-apron] #joysticks {
+    bottom: calc(var(--rise) + 145px);
+  }
+  body[data-apron] #message {
+    bottom: auto;
+    top: calc(var(--top) + 58px);
+  }
+  body[data-apron]:has(#checkToggle[aria-expanded='true']) #message {
+    visibility: hidden;
+  }
+}
+@media (max-width: 416px) {
+  body[data-apron] {
+    --pad: 14px;
+    --caption: 11px;
+  }
+  .apron h2 {
+    letter-spacing: 0.04em;
+  }
+  .apron p {
+    gap: 0.52em;
+    letter-spacing: 0.03em;
+  }
+  body[data-apron] #checkToggle {
+    gap: 4px;
+    font-size: 12px;
+  }
+  #checkToggle svg:last-child {
+    display: none;
+  }
+  body[data-apron] #cameraPick button {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+}
+@media (max-height: 480px) {
+  body[data-apron] {
+    --top: calc(var(--safe-top) + 6px);
+    --rise: calc(var(--safe-bottom) + 10px);
+  }
+  body[data-apron] #joysticks {
+    bottom: calc(var(--rise) + 64px);
+  }
+  body[data-apron] #message {
+    bottom: calc(var(--rise) + 60px);
+    max-width: 54vw;
+  }
+  .apron h2 {
+    font-size: 26px;
+  }
+  .apron p {
+    font-size: 11px;
+    margin-top: 3px;
+  }
+  body[data-apron] #primary {
+    height: 44px;
+  }
+  body[data-apron] #cameraPick {
+    bottom: calc(100% + 7px);
+  }
+  body[data-apron] #guide {
+    min-width: 44px;
+  }
+  body[data-apron] #guide span {
+    display: none;
+  }
+  #checks {
+    padding-block: 9px;
+    top: calc(100% + 5px);
+  }
+}
+@media (max-width: 510px) and (max-height: 480px) {
+  body[data-apron] #camChoices span,
+  body[data-apron] #camChoices svg:last-child {
+    display: none;
+  }
+  body[data-apron] #flightControls,
+  body[data-apron] .actions {
+    gap: 3px;
+  }
+  body[data-apron] #primary {
+    min-width: 80px;
+    font-size: 14px;
+    padding: 0 9px;
+  }
+  .apron h2 {
+    font-size: 22px;
+  }
+  .apron p {
+    gap: 3px;
+    letter-spacing: 0;
+  }
+}
+
+/* On shallow displays share the bottom row with the thumbnails, leaving the skids clear. */
+@media (max-width: 780px) and (max-height: 480px) {
+  body[data-apron] #flightHud:has(#camChoices[aria-expanded='true']) :is(.apron, #drive, #guide),
+  body[data-apron] #camChoices[aria-expanded='true'] :is(svg:first-child, span, kbd) {
+    display: none;
+  }
+  body[data-apron] #flightControls:has(#camChoices[aria-expanded='true']) {
+    width: 100%;
+    justify-content: flex-end;
+    height: calc(var(--tile) + 12px);
+  }
+  body[data-apron] #camChoices[aria-expanded='true'] {
+    width: 44px;
+    background: #1d1c19ed;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+  }
+  body[data-apron] #camChoices[aria-expanded='true'] svg:last-child {
+    display: block;
+    width: 19px;
+    height: 19px;
+  }
+  body[data-apron] #cameraPick {
+    width: calc(100% - 52px);
+    right: 52px;
+    bottom: 0;
+    gap: 4px;
+    padding: 5px;
+    min-width: 0;
+  }
+}
+@media (max-width: 359px) and (max-height: 480px) {
+  body[data-apron] #cameraPick {
+    width: calc(100% - 46px);
+    right: 46px;
+    gap: 1px;
+    padding: 2px;
+  }
+}

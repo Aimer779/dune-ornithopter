@@ -1,0 +1,16 @@
+{
+  "name": "atreides-local-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node bundle.mjs && node pack.mjs",
+    "flight": "node bundle.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  }
+}

@@ -1,0 +1,335 @@
+body[data-mode='show'] :is(#stunt, #pauseFlight) {
+  position: absolute;
+  top: calc(var(--safe-top) + clamp(10px, 1.6vw, 26px));
+  min-height: 44px;
+  padding-inline: 14px;
+  gap: 9px;
+  border: 1px solid #fff4db73;
+  border-radius: 4px;
+  background: #15141275;
+  text-shadow: var(--text-shadow);
+  font-size: clamp(14px, 1.07vw, 20px);
+  letter-spacing: 0.08em;
+}
+#stunt {
+  right: var(--right);
+}
+#stunt svg {
+  width: 21px;
+  height: 21px;
+  color: var(--amber);
+}
+body[data-mode='show'] :is(#stunt, #pauseFlight):is(:hover, :focus-visible) {
+  background: #151412c4;
+}
+
+/* The transport floats over the image. Only its controls take pointer input. */
+#transport {
+  --control-size: clamp(44px, 3.65vw, 62px);
+  --bar-height: clamp(3px, 0.27vw, 5px);
+  --track: #fff7e468;
+  --chapter-size: clamp(16px, 1.37vw, 24px);
+  --clock-size: clamp(14px, 1.14vw, 20px);
+  --takeover-size: clamp(15px, 1.2vw, 21px);
+  --jump-size: clamp(11px, 0.84vw, 14px);
+  position: absolute;
+  inset: auto 0 0;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto var(--control-size) minmax(0, 1fr) auto auto;
+  grid-template-areas: 'chapter play rail clock takeover';
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 38px);
+  padding: 0 var(--pad) calc(var(--safe-bottom, 0px) + clamp(30px, 3.5vw, 74px));
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+body:not([data-mode='show']) #transport,
+body[data-clean] #transport {
+  display: none;
+}
+#transport::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(100% + clamp(65px, 14vh, 185px));
+  z-index: -1;
+  background: linear-gradient(transparent, #0d101250 32%, #0b0d10c9 76%, #090b0df5);
+  pointer-events: none;
+}
+#transport :is(button, input, .transport-rail) {
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+#transport > :first-child {
+  grid-area: chapter;
+  min-width: 6.2em;
+  display: flex;
+  align-items: baseline;
+  gap: 0.74em;
+  font: 500 var(--chapter-size) var(--body);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+#transport #shotNumber {
+  color: var(--amber);
+  font: 500 0.83em var(--num);
+  letter-spacing: 0.045em;
+  margin: 0;
+}
+#transport #play {
+  grid-area: play;
+  display: grid;
+  place-items: center;
+  width: var(--control-size);
+  height: var(--control-size);
+}
+#transport #play svg {
+  width: 55%;
+  height: 55%;
+  fill: currentColor;
+  stroke-width: 0.75;
+}
+#transport #play:hover {
+  color: var(--amber);
+}
+#transport #time {
+  grid-area: clock;
+  display: flex;
+  font: 500 var(--clock-size) var(--num);
+  white-space: pre;
+  letter-spacing: 0.035em;
+}
+#transport #time > :last-child {
+  color: var(--muted);
+}
+#transport #flyNow {
+  grid-area: takeover;
+  border: none;
+  border-radius: 0;
+  height: var(--control-size);
+  padding: 0 1.18em;
+  background: var(--amber);
+  color: #171817;
+  font: 600 var(--takeover-size) var(--body);
+  letter-spacing: 0.065em;
+  white-space: nowrap;
+}
+#transport #flyNow:is(:hover, :focus-visible) {
+  color: #060708;
+  background: #fff2d3;
+}
+#transport #flyNow:active {
+  background: #e5b36e;
+}
+#transport :is(button, input):focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* The thumb overhangs by half its width. Its centre travels exactly the
+   width of the timeline, from the first chapter to the end of landing. */
+#transport .transport-rail {
+  grid-area: rail;
+  position: relative;
+  container-type: inline-size;
+  min-width: 0;
+  height: 32px;
+}
+#transport #scrub {
+  position: absolute;
+  inset: 0 -6px;
+  z-index: 1;
+  width: calc(100% + 12px);
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  touch-action: none;
+  cursor: ew-resize;
+}
+#transport #scrub::-webkit-slider-runnable-track {
+  background: transparent;
+  height: 16px;
+}
+#transport #scrub::-moz-range-track {
+  background: transparent;
+  height: 16px;
+}
+#transport #scrub::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 14px;
+  margin-top: 1px;
+  border: none;
+  border-radius: 0;
+  background: linear-gradient(to right, transparent 4px, var(--ink) 4px 8px, transparent 8px);
+}
+#transport #scrub::-moz-range-thumb {
+  width: 12px;
+  height: 14px;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(to right, transparent 4px, var(--ink) 4px 8px, transparent 8px);
+}
+#transport .transport-chapters {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: grid;
+}
+#transport .transport-chapters button {
+  position: relative;
+  min-width: 0;
+  height: 26px;
+  overflow: visible;
+  padding: 0;
+  font: 500 var(--jump-size) var(--num);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: none;
+}
+#transport .transport-chapters button::before {
+  content: '';
+  position: absolute;
+  inset: calc(-16px - var(--bar-height) / 2) 1.5px auto;
+  height: var(--bar-height);
+  pointer-events: none;
+  background: linear-gradient(to right, var(--amber) var(--progress), var(--track) var(--progress));
+}
+#transport .transport-chapters button:first-child::before {
+  left: 0;
+}
+#transport .transport-chapters button:last-child::before {
+  right: 0;
+}
+#transport .transport-chapters button[aria-current='step'] {
+  color: var(--amber);
+}
+#transport .transport-chapters button:is(:focus-visible, :hover) {
+  color: var(--ink);
+}
+#transport .transport-chapters button:focus-visible::before {
+  transform: scaleY(1.55);
+}
+#transport .transport-chapters button:focus-visible {
+  outline-offset: -1px;
+}
+#transport .transport-chapters button:is(:hover, :focus-visible)::after {
+  content: attr(data-preview);
+  position: absolute;
+  bottom: calc(100% + 38px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.52em 0.85em;
+  color: var(--ink);
+  background: #101316ed;
+  font: 500 max(13px, var(--clock-size)) var(--body);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+/* Keep all cut targets, including the short dive shots, on narrow rails. */
+@container (max-width: 640px) {
+  #transport .transport-chapters button {
+    font-size: 0;
+  }
+  #transport .transport-chapters button[aria-current='step'] {
+    background: radial-gradient(circle at 50% 7px, var(--amber) 2px, transparent 2.5px);
+  }
+}
+@media (hover: none) {
+  #transport .transport-chapters button:hover:not(:focus-visible)::after {
+    display: none;
+  }
+}
+@media (hover: hover) {
+  #transport .transport-chapters button:hover::before {
+    transform: scaleY(1.55);
+  }
+  #transport:not(:hover, :focus-within) .transport-chapters button {
+    color: transparent;
+  }
+}
+body[data-large] #transport {
+  --chapter-size: clamp(19px, 1.62vw, 28px);
+  --clock-size: clamp(17px, 1.36vw, 24px);
+  --takeover-size: clamp(17px, 1.42vw, 24px);
+  --jump-size: clamp(13px, 1vw, 17px);
+}
+body[data-contrast] #transport {
+  --track: #faf7ee92;
+  --bar-height: 5px;
+}
+body[data-contrast] #transport::before {
+  background: linear-gradient(transparent, #080a0cf7 56%, #080a0c);
+}
+@media (max-width: 960px) {
+  #transport {
+    --control-size: 42px;
+    grid-template-areas: 'play chapter clock takeover' 'rail rail rail rail';
+    grid-template-columns: var(--control-size) 1fr auto auto;
+    gap: 6px clamp(10px, 2.3vw, 24px);
+    padding-bottom: calc(var(--safe-bottom, 0px) + 32px);
+  }
+  #transport .transport-chapters button:is(:hover, :focus-visible)::after {
+    bottom: calc(100% + var(--control-size) + 48px);
+  }
+  #transport .transport-chapters button:nth-child(-n + 3)::after {
+    left: 0;
+    transform: none;
+  }
+  #transport .transport-chapters button:nth-last-child(-n + 3)::after {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+}
+@media (max-height: 480px) {
+  #transport {
+    --control-size: 36px;
+    row-gap: 2px;
+  }
+  #transport::before {
+    height: calc(100% + 34px);
+  }
+}
+@media (max-width: 520px) {
+  #transport {
+    --control-size: 38px;
+    --chapter-size: 15px;
+    --clock-size: 13px;
+    --takeover-size: 14px;
+    column-gap: 8px;
+  }
+  body[data-large] #transport {
+    --chapter-size: 17px;
+    --clock-size: 15px;
+    --takeover-size: 16px;
+  }
+  #transport > :first-child {
+    min-width: 0;
+    gap: 0.48em;
+    letter-spacing: 0.015em;
+  }
+  #transport #flyNow {
+    padding-inline: 0.78em;
+    letter-spacing: 0.025em;
+  }
+}
+@media (max-width: 400px) {
+  #transport #time > :last-child {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  #transport {
+    column-gap: 4px;
+    --control-size: 34px;
+  }
+  #transport #flyNow {
+    padding-inline: 0.5em;
+  }
+}

@@ -1,0 +1,425 @@
+dialog {
+  margin: auto;
+  padding: 0;
+  color: var(--ink);
+  border: 0;
+  outline: none;
+  scrollbar-color: #887353 #171919;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: none;
+}
+body[data-menu]
+  :is(
+    .shade,
+    header,
+    #fly,
+    #compass,
+    #steering,
+    #passNote,
+    #target,
+    #trial,
+    #finish,
+    #message,
+    #bank,
+    #ladders,
+    #lab,
+    #labviews,
+    #tags,
+    #fps
+  ) {
+  visibility: hidden;
+}
+#pauseBox {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  inset: 0;
+  margin: 0;
+  background: linear-gradient(90deg, #101418fa, rgba(14, 18, 20, 0.88) var(--fade), #0e101348 76%, #14151425);
+  --menu-width: clamp(330px, 29vw, 520px);
+  --x: max(calc(var(--left) * 1.22), 36px);
+  --fade: min(75%, calc(var(--menu-width) + var(--x)));
+  overflow: hidden;
+}
+#pauseBox[open] {
+  display: flex;
+  align-items: center;
+}
+#menuCard {
+  margin-left: var(--x);
+  width: var(--menu-width);
+  height: 100dvh;
+  padding: calc(var(--safe-top) + clamp(32px, 8vh, 124px)) 6px
+    calc(var(--safe-bottom) + clamp(24px, 6vh, 92px));
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  display: flex;
+  flex-direction: column;
+}
+#menuCard > * {
+  flex-shrink: 0;
+}
+.menuHeading {
+  margin-bottom: clamp(24px, 4vh, 62px);
+}
+#menuTitle {
+  font-size: clamp(36px, min(3.5vw, 6vh), 70px);
+  letter-spacing: 0.14em;
+  font-weight: 500;
+  margin-top: 0.31em;
+}
+#resume {
+  font-size: clamp(16px, 1.31vw, 24px);
+  min-height: clamp(50px, 7.1vh, 77px);
+  padding: 0 1.15em;
+  justify-content: space-between;
+}
+#resume:focus-visible {
+  outline-color: var(--ink);
+}
+#menuCard h3,
+#preferences h3 {
+  color: var(--muted);
+  font-size: clamp(13px, 0.99vw, 18px);
+  letter-spacing: 0.15em;
+  line-height: 1.6;
+}
+#menuCard nav {
+  margin-top: clamp(22px, 4.2vh, 65px);
+}
+#menuCard nav h3 {
+  margin-bottom: 8px;
+}
+#menuCard nav button {
+  position: relative;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  justify-content: flex-start;
+  padding: 0 0.96em;
+  min-height: clamp(48px, 6.85vh, 74px);
+  letter-spacing: 0.12em;
+  font-size: clamp(16px, 1.27vw, 23px);
+  gap: 1em;
+  white-space: nowrap;
+}
+#menuCard nav button[aria-pressed='true']:before {
+  content: '';
+  width: 3px;
+  height: 1.18em;
+  background: var(--amber);
+  position: absolute;
+  left: 0;
+}
+#menuCard nav button:hover,
+.menuActions button:hover,
+.menuFoot button:hover {
+  background-color: #ffeece11;
+}
+#menuCard nav button svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+#menuCard small {
+  font: 500 0.8em var(--num);
+  color: #fff9e2ad;
+  letter-spacing: 0.1em;
+  margin-left: auto;
+}
+.menuActions,
+.menuFoot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.menuActions {
+  margin: clamp(12px, 2.5vh, 36px) -5px max(12px, 2vh);
+}
+.menuActions button,
+.menuFoot button {
+  font-size: clamp(14px, 1.08vw, 19px);
+  padding: 0 0.64em;
+  min-height: 44px;
+  gap: 0.65em;
+  color: var(--muted);
+}
+.menuActions button svg,
+.menuFoot button svg {
+  width: 1.22em;
+  height: 1.22em;
+}
+.menuFoot {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+#settings {
+  margin-right: auto;
+}
+.menuFoot button.icon {
+  padding: 0;
+  width: 44px;
+}
+#preferences {
+  position: absolute;
+  left: calc(var(--x) + var(--menu-width) + clamp(18px, 3.2vw, 52px));
+  padding: 0 26px 20px;
+  width: clamp(340px, 30vw, 460px);
+  max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 40px);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #968166 transparent;
+  background: #131a1dfc;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  box-shadow: 0 22px 64px #11181344;
+}
+.dialogtitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.dialogtitle h2 {
+  font-size: 22px;
+  letter-spacing: 0.1em;
+}
+#preferences .dialogtitle {
+  position: sticky;
+  top: 0;
+  padding-top: 15px;
+  padding-bottom: 12px;
+  background: #131a1d;
+  border-bottom: 1px solid var(--line);
+  z-index: 1;
+}
+#preferences h3 {
+  margin: 16px 0 8px;
+}
+#preferences .row {
+  min-height: 42px;
+}
+#preferences .range {
+  margin-top: 12px;
+}
+#preferences .row kbd {
+  margin-left: auto;
+  font-size: 12px;
+}
+#preferences .row kbd + i {
+  margin-left: 4px;
+}
+#pixels {
+  display: block;
+  text-align: right;
+  color: var(--muted);
+  font: 500 13px/1.8 var(--num);
+  margin-top: 4px;
+}
+#help {
+  width: min(calc(100vw - var(--left) - var(--right)), 850px);
+  border-radius: 5px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: linear-gradient(120deg, #1e2425, #10161afc 80%);
+  box-shadow: 0 20px 80px #060d133f;
+  max-height: calc(100dvh - var(--safe-bottom) - var(--safe-top) - 32px);
+  padding: 28px 33px;
+  scrollbar-width: thin;
+}
+#help::backdrop {
+  background: #090e11ad;
+}
+#help .eyebrow {
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+#help h2 {
+  font-size: 25px;
+}
+#helpIntro {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+#keymap {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 25px;
+  margin: 16px 0;
+}
+#keymap kbd {
+  font-size: 13px;
+  white-space: nowrap;
+  color: var(--amber);
+}
+.helpfoot {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.9;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+@media (max-width: 900px), (max-height: 570px) {
+  #pauseBox {
+    --menu-width: clamp(300px, 44vw, 355px);
+    --x: var(--left);
+  }
+  #menuCard {
+    padding-block: calc(var(--safe-top) + 24px) calc(var(--safe-bottom) + 22px);
+  }
+  #pauseBox[data-settings] #menuCard {
+    visibility: hidden;
+  }
+  #preferences {
+    inset: calc(var(--safe-top) + 10px) 0 calc(var(--safe-bottom) + 10px);
+    margin: auto;
+    max-width: calc(100% - 32px);
+    width: 420px;
+    padding: 0 17px 16px;
+    max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 20px);
+  }
+  #help {
+    padding: 21px 24px;
+  }
+  #keymap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .menuHeading {
+    margin-bottom: 18px;
+  }
+  #menuCard nav {
+    margin-top: 19px;
+  }
+}
+@media (max-width: 620px) {
+  #pauseBox {
+    --menu-width: min(410px, calc(100vw - var(--left) - var(--right)));
+    --fade: 72%;
+    background: linear-gradient(115deg, #131719fb, #101618bd);
+  }
+  #menuCard {
+    margin-inline: auto;
+  }
+  #help {
+    width: calc(100vw - 22px);
+    padding: 0 16px 17px;
+  }
+  #help .dialogtitle {
+    background: #1b2123;
+    top: 0;
+    position: sticky;
+    padding-block: 16px 9px;
+    margin-bottom: 5px;
+  }
+  #help h2 {
+    font-size: 20px;
+  }
+  #helpIntro {
+    font-size: 14px;
+  }
+  #keymap {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .menuActions button {
+    font-size: 13px;
+  }
+}
+@media (max-height: 680px) {
+  #menuCard {
+    padding-block: calc(16px + var(--safe-top)) calc(16px + var(--safe-bottom));
+  }
+  #menuTitle {
+    font-size: 28px;
+    margin: 0;
+  }
+  .menuHeading {
+    margin-bottom: 12px;
+  }
+  #resume {
+    min-height: 42px;
+    font-size: 15px;
+  }
+  #menuCard nav {
+    margin-top: 12px;
+  }
+  #menuCard nav button {
+    min-height: 41px;
+    font-size: 15px;
+  }
+  .menuActions {
+    margin-block: 10px;
+  }
+  .menuFoot {
+    padding-top: 6px;
+  }
+  #menuCard h3 {
+    display: none;
+  }
+}
+@media (max-height: 480px) and (min-width: 420px) {
+  #pauseBox {
+    --menu-width: min(540px, calc(100vw - 2 * var(--x)));
+    background: linear-gradient(100deg, #0d1216ec, #121719a3);
+  }
+  #menuCard {
+    margin: auto;
+    justify-content: safe center;
+    padding: 5px 5px;
+  }
+  .menuHeading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  #menuTitle {
+    font-size: 21px;
+  }
+  #menuCard nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 14px;
+    margin-top: 4px;
+  }
+  .menuActions,
+  .menuFoot {
+    margin: 4px 0;
+    justify-content: space-between;
+  }
+  .menuFoot {
+    padding: 0;
+  }
+  #menuCard .menuActions button,
+  .menuFoot button.icon,
+  #settings {
+    min-height: 37px;
+    height: 37px;
+  }
+  #menuCard nav button {
+    font-size: 14px;
+  }
+}
+
+#pauseBox button:focus-visible,
+#help button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: -2px;
+}
+#pauseBox .solid:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: 3px;
+}
+#pauseBox[data-pad] button:focus,
+#help[data-pad] button:focus {
+  outline: 2px solid white;
+  outline-offset: -2px;
+}
+#pauseBox[data-pad] input:focus {
+  outline: 2px solid var(--amber);
+  outline-offset: 0;
+}

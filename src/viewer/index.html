@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>扑翼机 · ATREIDES / 模型检视</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--brass:#e0b27a;--light:#f2e9d9;--dim:#b1afa9;--fine:#ffffff29;--pad:clamp(24px,4.2vw,92px)}
+body{margin:0;background:radial-gradient(ellipse at 56% 38%,#303337 0%,#15191c 43%,#0b0d0f 78%);color:var(--light);font:14px "Bahnschrift","Microsoft YaHei UI",sans-serif;height:100dvh;overflow:hidden;user-select:none}
+#stage,canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+canvas{cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+button{appearance:none;background:transparent;border:0;cursor:pointer;font:inherit;color:inherit;white-space:nowrap;padding:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-offset:6px}
+button:hover,button[aria-pressed=true]{color:var(--brass)}
+header{position:absolute;top:5.1vh;left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.brand{display:flex;align-items:center;gap:19px}
+h1{font-family:"DengXian","Microsoft YaHei",sans-serif;font-size:clamp(23px,1.92vw,35px);line-height:1;margin:0 0 9px;font-weight:400;letter-spacing:.18em}
+.eyebrow{display:block;font-size:11px;color:var(--brass);letter-spacing:.295em}
+.emblem{width:54px;fill:var(--brass)}
+.actions{display:flex;gap:23px;pointer-events:auto}
+.actions button{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.06em;transition:color .21s}
+svg.icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#notice{position:fixed;top:47%;left:0;width:100%;text-align:center;font-size:16px;font-weight:400;letter-spacing:.2em;color:var(--brass)}
+footer{position:absolute;bottom:0;left:0;width:100%;padding:5.4vh var(--pad) 4.3vh;background:linear-gradient(#0a0b0d00,#0a0b0de8);pointer-events:none}
+.bar,nav{display:flex;align-items:center;gap:clamp(14px,2.3vw,48px)}
+.bar{pointer-events:auto}
+nav{margin:0 0 2.25vh;flex-wrap:wrap}
+nav button{letter-spacing:.1em;font-size:14px;color:var(--dim);position:relative;padding-bottom:6px;pointer-events:auto;transition:color .2s}
+nav button[aria-pressed=true]::before{content:"";position:absolute;bottom:-2px;left:0;width:100%;height:1px;background:var(--brass)}
+nav button b{font-size:11px;font-weight:400;margin-right:8px;color:var(--brass);opacity:.7}
+.hint{margin-left:auto;color:var(--dim);font-size:12px;letter-spacing:.07em}
+#play{display:grid;place-items:center;min-width:44px;height:44px;border-radius:50%;background:var(--light);color:#121519}
+#play:hover{background:var(--brass)}
+#timeline{--position:11%;appearance:none;flex:1;min-width:35px;margin:0;height:26px;background:transparent;cursor:pointer}
+#timeline::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--brass) var(--position),#ffffff40 var(--position))}
+#timeline::-webkit-slider-thumb{appearance:none;background:var(--light);height:12px;width:12px;border-radius:50%;margin-top:-5px}
+#timeline::-moz-range-thumb{height:12px;width:12px;background:var(--light);border-radius:50%}
+#timeline::-moz-range-track{background:#ffffff40;height:2px}
+time{font:13px Consolas,monospace;letter-spacing:.08em;white-space:nowrap}
+time span{color:#b3aca1}
+@media(max-width:880px){.hint,.actions button span{display:none}nav{gap:18px;justify-content:space-between}nav button b{display:none}.actions{gap:15px}}
+@media(max-width:600px){.emblem{width:34px}.brand{gap:10px}.eyebrow{font-size:8px;letter-spacing:.134em}.actions{gap:11px}svg.icon{width:19px;height:19px}nav{gap:8px}nav button{font-size:12px;letter-spacing:0}time{font-size:11px}#play{min-width:34px;height:34px}}
+@media(max-height:520px){header{top:5vh}.brand{transform-origin:top left;transform:scale(.75)}footer{padding-bottom:3vh}nav{margin-bottom:3px}#play{min-width:32px;height:32px}}
+</style>
+<div id="stage"></div>
+<header><div class="brand"><svg class="emblem" viewBox="0 0 100 88"><path d="M0 0 50 50 100 0 100 16 56 60 56 76 50 83 44 76 44 60 0 16ZM7 27 41 61 41 72 7 38ZM93 27 59 61 59 72 93 38ZM41 35 50 26 60 26 56 30 59 34 50 43Z"/></svg><div><h1>扑翼机</h1><span class="eyebrow">ATREIDES &nbsp; / &nbsp; ORNITHOPTER</span></div></div>
+<div class="actions">
+<button id="wire" aria-label="线框" title="切换线框" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><path d="M3 7 12 2l9 5v10l-9 5-9-5Z M3 7l9 5 9-5M12 12v10M3 17l9-5M21 17l-9-5V2"/></svg><span>线框</span></button>
+<button id="home" aria-label="重置视角" title="重置视角"><svg class="icon" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg><span>重置视角</span></button>
+<button id="full" aria-label="全屏" title="全屏"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</div></header>
+<div id="notice" role="status">载入三维模型…</div>
+<footer><nav aria-label="姿态"><span class="hint">拖动旋转　·　滚轮缩放　·　右键平移</span></nav>
+<div class="bar"><button id="play" aria-label="播放" title="播放或暂停 · 空格键"><svg class="icon" viewBox="0 0 24 24"><path id="mark" fill="currentColor" d="M8 5 19 12 8 19Z"/></svg></button>
+<input aria-label="动作时间" id="timeline" type="range" min="0" max="20" step="0.001" value="2.25">
+<time><output id="readout">02.25</output><span> / 20.00 s</span></time>
+</div></footer>
+<script id="payload" type="application/octet-stream">__GLB__</script>
+<script>__CODE__</script>
+</html>

@@ -1,0 +1,29 @@
+# Generated Blender scenes, meshes, packages and local checks
+/build/
+/model/
+/renders/
+/film/
+/references/
+/review/
+/Ornithopter.html
+/Viewer.html
+*.blend
+*.blend[0-9]*
+*.glb
+*.glb.gz
+*.mp4
+*.wav
+*.flac
+*.log
+
+# Local tooling and credentials
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+.env
+.env.*
+.DS_Store
+Thumbs.db

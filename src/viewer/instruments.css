@@ -1,0 +1,996 @@
+body {
+  --size: clamp(13px, 1.12vw, 23px);
+  --readout: clamp(40px, 3.92vw, 94px);
+  --btn: clamp(40px, 3vw, 54px);
+  --unit: clamp(15px, 1.38vw, 29px);
+  --status: clamp(16px, 1.44vw, 30px);
+}
+body[data-large] {
+  --size: clamp(15px, 1.39vw, 29px);
+  --readout: clamp(50px, 4.76vw, 105px);
+  --unit: clamp(17px, 1.62vw, 34px);
+  --status: clamp(18px, 1.72vw, 36px);
+}
+.shade {
+  background: linear-gradient(to bottom, #100e0dc7, transparent 22%, transparent 73%, #0d0d0bd4);
+}
+body[data-mode='lab'] .shade {
+  display: none;
+}
+body[data-mode='show'] .shade {
+  background: linear-gradient(#11120f59, transparent 12%);
+}
+body[data-cockpit] .shade {
+  background: linear-gradient(#12110c63, transparent 15%);
+}
+body[data-contrast]:not([data-mode='lab']) .shade {
+  background: linear-gradient(
+    #050808ee,
+    #08080880 11%,
+    transparent 29%,
+    transparent 67%,
+    #05060599 84%,
+    #050505ed
+  );
+}
+header {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+header button {
+  pointer-events: auto;
+}
+.zone,
+#place,
+.metrics,
+.frequency,
+#flightControls,
+#fps,
+#pauseFlight {
+  position: absolute;
+  color: var(--ink);
+  text-shadow: var(--text-shadow);
+}
+#pauseFlight {
+  right: var(--right);
+  top: var(--top);
+  min-height: var(--btn);
+  padding: 0 15px;
+  gap: 11px;
+  font-size: max(14px, var(--size));
+  letter-spacing: 0.09em;
+  background: #14151452;
+  border: 1px solid #fff4db73;
+  border-radius: 4px;
+}
+#pauseFlight:hover {
+  background: #141514af;
+}
+#pauseFlight svg {
+  width: 21px;
+  height: 21px;
+}
+#pauseFlight kbd {
+  font-size: 12px;
+  min-width: 20px;
+  opacity: 0.83;
+  padding-block: 3px;
+}
+body[data-airborne] #pauseFlight,
+body:not([data-mode='flight']) #pauseFlight {
+  padding: 0;
+  width: var(--btn);
+  min-height: var(--btn);
+}
+body[data-airborne] #pauseFlight :is(kbd, span),
+body:not([data-mode='flight']) #pauseFlight kbd {
+  display: none;
+}
+body:not([data-mode='flight']) #pauseFlight {
+  left: var(--left);
+  right: auto;
+  top: calc(var(--safe-top) + 12px);
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+  min-height: 38px;
+}
+body[data-mode='lab'] #pauseFlight {
+  background: #0e1419ab;
+  border-color: var(--line);
+}
+.zone:before,
+#place i {
+  content: '';
+  width: 0.38em;
+  aspect-ratio: 1;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+body:not([data-airborne]) :is(.zone, #place, .metrics, .frequency),
+body[data-course] :is(.zone, #place),
+body[data-cockpit] .zone,
+body[data-cockpit]:not([data-cabin-hud]) :is(.metrics, .frequency) {
+  display: none;
+}
+.zone,
+#place {
+  top: var(--top);
+  min-height: var(--btn);
+  display: flex;
+  align-items: center;
+  line-height: 1.4;
+}
+.zone {
+  gap: 0.94em;
+  font-size: var(--status);
+  left: var(--left);
+  letter-spacing: 0.15em;
+  font-weight: 500;
+}
+.zone:before {
+  display: block;
+}
+#place {
+  right: calc(var(--right) + var(--btn) + 1.65em);
+  font-size: var(--size);
+  gap: 0.72em;
+  letter-spacing: 0.11em;
+}
+#place b {
+  color: var(--gold);
+  font: 500 var(--unit)/1.1 var(--num);
+  letter-spacing: 0.02em;
+}
+#place i {
+  position: relative;
+  font-size: 1.78em;
+  width: 0.5em;
+  border: 2px solid currentColor;
+  color: var(--gold);
+  background: none;
+  display: grid;
+  place-items: center;
+  margin-right: 0.18em;
+}
+#place i:before {
+  content: '';
+  width: 35%;
+  aspect-ratio: 1;
+  background: currentColor;
+}
+body[data-cockpit] #place {
+  right: auto;
+  left: var(--left);
+}
+#compass {
+  position: absolute;
+  top: calc(var(--top) * 0.55);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--ink);
+  text-shadow: var(--text-shadow);
+  font: 500 var(--size) var(--num);
+  text-align: center;
+  width: clamp(264px, 31vw, 680px);
+  pointer-events: none;
+}
+#compass svg {
+  display: block;
+  stroke: none;
+  fill: currentColor;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+  filter: drop-shadow(0 1px 2px #16161570);
+}
+#compass svg text {
+  font: 500 16px var(--num);
+  text-anchor: middle;
+}
+#compass:after {
+  content: '';
+  position: absolute;
+  top: 32%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  width: 2.6%;
+  height: 13%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+#heading {
+  display: block;
+  font: 600 var(--status) var(--num);
+  letter-spacing: 0.04em;
+}
+#homeMark {
+  position: absolute;
+  left: 50%;
+  top: 64%;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--gold);
+  width: 0.52em;
+  height: 0.52em;
+  box-shadow: 0 1px 3px #483014be;
+}
+#fps {
+  color: #f7f8ef;
+  bottom: calc(var(--safe-bottom) + 4px);
+  right: 9px;
+  font: 500 12px var(--num);
+  background: #15161880;
+  padding: 3px 5px;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 3;
+}
+body:not([data-fps]) #fps {
+  display: none;
+}
+.metrics,
+.frequency {
+  display: flex;
+  align-items: center;
+  bottom: var(--rise);
+  font-size: var(--size);
+  font-weight: 500;
+}
+.metrics {
+  left: var(--left);
+  gap: 3.9em;
+}
+.metrics > div + div:before {
+  content: '';
+  position: absolute;
+  top: 14%;
+  height: 80%;
+  margin-left: -1.99em;
+  background: #fff0ca64;
+  width: 1px;
+}
+.metrics label,
+.frequency label {
+  color: var(--gold);
+  letter-spacing: 0.16em;
+  display: block;
+  line-height: 1.45;
+  margin-bottom: 0.52em;
+}
+.metrics b,
+.frequency b {
+  font: 500 var(--readout)/0.96 var(--num);
+  letter-spacing: -0.014em;
+}
+.metrics small,
+.frequency small {
+  font: 500 var(--unit) var(--num);
+  margin-left: 0.45em;
+}
+.frequency {
+  right: var(--right);
+  text-align: right;
+  gap: 1.2em;
+}
+.frequency b {
+  font-size: calc(var(--readout) * 0.72);
+}
+.frequency svg {
+  width: 5.25em;
+  height: auto;
+  aspect-ratio: 104/50;
+  color: var(--gold);
+  stroke: none;
+  filter: drop-shadow(0 1px 6px #3b2b17a3);
+}
+.frequency small {
+  font-size: 1.13em;
+  color: var(--gold);
+}
+#bank {
+  position: absolute;
+  left: 50%;
+  bottom: var(--rise);
+  width: clamp(142px, 14vw, 300px);
+  transform: translateX(-50%);
+  color: var(--gold);
+  filter: drop-shadow(0 1px 3px #120d06b5);
+  transition: opacity 0.23s;
+  pointer-events: none;
+}
+#bank svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  stroke-width: 1.7;
+}
+#bank [href='#stroke'] {
+  stroke: none;
+}
+#ladders {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #050f13a8, transparent 18%, transparent 82%, #050f13a8);
+  pointer-events: none;
+}
+.tape {
+  position: absolute;
+  top: 48%;
+  left: 6vw;
+  transform: translateY(-50%);
+  width: clamp(79px, min(7.9vw, 15vh), 170px);
+  text-align: center;
+  font-size: var(--size);
+  color: var(--gold);
+  text-shadow: var(--text-shadow);
+}
+#altScale {
+  left: auto;
+  right: 6vw;
+}
+.tape svg {
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+  stroke: none;
+  display: block;
+  mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
+  background: #0a1c233a;
+}
+.tape svg text {
+  font: 500 17px var(--num);
+  fill: var(--ink);
+}
+.tape b {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 2.25;
+  background: var(--gold);
+  color: var(--ink);
+  font: 500 clamp(25px, min(2.4vw, 5vh), 54px)/1 var(--num);
+  padding-right: 8%;
+  --shape: polygon(0 0, 80% 0, 100% 50%, 80% 100%, 0 100%);
+  clip-path: var(--shape);
+}
+.tape b:before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  clip-path: var(--shape);
+  background: #172024;
+  z-index: -1;
+}
+#altScale b {
+  --shape: polygon(20% 0, 100% 0, 100% 100%, 20% 100%, 0 50%);
+  padding: 0 0 0 8%;
+}
+.tape .legend {
+  letter-spacing: 0.16em;
+  line-height: 1.65;
+}
+.tape small {
+  font: 500 1em/1.65 var(--num);
+  letter-spacing: 0.08em;
+}
+body[data-tapes] .metrics {
+  display: none;
+}
+.actions,
+#drive {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+}
+.cameraline {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.actions button {
+  min-height: 42px;
+  font-size: var(--size);
+  letter-spacing: 0.06em;
+  text-shadow: var(--text-shadow);
+}
+.actions button svg {
+  width: 1.38em;
+  height: 1.38em;
+  filter: drop-shadow(0 1px 3px #33241199);
+}
+#camChoices {
+  width: 31px;
+  margin-left: 2px;
+}
+#camChoices svg:last-child {
+  width: 14px;
+  transform: rotate(180deg);
+}
+#camChoices[aria-expanded='true'] svg:last-child {
+  transform: none;
+}
+#cameraPick {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  width: 190px;
+  left: 0;
+  background: #11171bf7;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 5px 35px #070c113d;
+  z-index: 4;
+}
+#cameraPick button {
+  width: 100%;
+  font-size: 14px;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+#cameraPick button:hover,
+#cameraPick button[aria-pressed='true'] {
+  background: #ffffff09;
+  color: var(--amber);
+}
+#primary kbd {
+  font-size: 0.9em;
+}
+body[data-airborne] #flightControls {
+  inset: auto auto var(--rise) 50%;
+  width: max-content;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 5px 14px 5px 5px;
+  z-index: 3;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: #10161bdd;
+  transition: opacity 0.22s;
+}
+body[data-airborne] .actions {
+  gap: 8px;
+}
+body[data-airborne] :is(.actions kbd, #guide span, #camChoices span, #camChoices svg:first-child) {
+  display: none;
+}
+body[data-airborne] #primary {
+  min-width: 122px;
+  height: 42px;
+  min-height: 40px;
+  font-size: 14px;
+  gap: 9px;
+  padding: 0 14px;
+}
+body[data-airborne] #primary[data-dim='true'] {
+  color: var(--gold);
+  background: #f8c8851c;
+}
+body[data-airborne] .actions button {
+  font-size: 14px;
+}
+#guide {
+  min-width: 33px;
+}
+body[data-airborne] #drive:has(#primary[data-dim='true']) kbd {
+  color: var(--gold);
+}
+body[data-airborne]:is([data-reveal], :has(#flightControls:is(:hover, :focus-within))) #bank {
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  body[data-airborne]:not([data-reveal], [data-ready])
+    #flightControls:not(:hover, :focus-within, :has(#camChoices[aria-expanded='true'])) {
+    opacity: 0;
+  }
+}
+#message,
+#passNote {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--rise) + 116px);
+  transform: translateX(-50%);
+  font-size: var(--size);
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  line-height: 1.6;
+  text-align: center;
+  max-width: 65vw;
+  background: #121514c9;
+  padding: 0.38em 0.94em;
+  border-radius: 2px;
+  color: var(--ink);
+}
+#message:empty,
+#passNote:empty {
+  display: none;
+}
+#message[data-level='warning'] {
+  color: #ffcf8e;
+  border-left: 3px solid #ffba6d;
+}
+#passNote {
+  color: #aeedfa;
+  opacity: 0;
+}
+body[data-cockpit] #message {
+  bottom: auto;
+  top: calc(var(--top) + var(--btn) + 12px);
+}
+.touch {
+  display: none;
+}
+#steering {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: 61px;
+  height: 61px;
+  border: 1px solid #fff4db69;
+  box-shadow:
+    0 0 12px #2221,
+    inset 0 0 10px #0002;
+  border-radius: 50%;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+#steering i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff4dfca;
+  box-shadow: 0 0 6px #332515bb;
+}
+@media (max-width: 1120px) {
+  .metrics {
+    gap: 2.45em;
+  }
+  .metrics > div + div:before {
+    margin-left: -1.23em;
+  }
+  #compass {
+    width: 28vw;
+  }
+  #place {
+    letter-spacing: 0.04em;
+  }
+}
+@media (max-width: 950px) {
+  body {
+    --readout: 37px;
+  }
+  .metrics label,
+  .frequency label {
+    letter-spacing: 0.06em;
+  }
+  body[data-airborne] #camera span {
+    display: none;
+  }
+  #camera {
+    min-width: 34px;
+  }
+  #flightControls #primary kbd {
+    display: none;
+  }
+  .frequency svg {
+    width: 4em;
+  }
+  .frequency {
+    gap: 0.7em;
+  }
+  .zone {
+    letter-spacing: 0.04em;
+    gap: 0.6em;
+    font-size: 14px;
+  }
+  body[data-airborne] #primary {
+    min-width: 92px;
+  }
+  body[data-large] {
+    --readout: 42px;
+  }
+}
+@media (max-height: 570px), (max-width: 780px) {
+  body {
+    --btn: 38px;
+  }
+  body:not([data-mode='flight']) #pauseFlight {
+    top: calc(var(--safe-top) + 7px);
+    font-size: 13px;
+    min-height: 34px;
+  }
+  #pauseFlight {
+    font-size: 13px;
+    padding: 0 10px;
+    gap: 7px;
+  }
+  #pauseFlight kbd,
+  body[data-airborne] #camera span,
+  #bank {
+    display: none;
+  }
+  #guide,
+  #camera {
+    min-width: 36px;
+  }
+  .metrics {
+    gap: 2em;
+  }
+  .metrics > div + div:before {
+    margin-left: -1em;
+  }
+  body[data-airborne] #flightControls {
+    gap: 6px;
+    padding: 3px 7px 3px 3px;
+  }
+  body[data-airborne] #cameraPick {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  #guide svg {
+    width: 19px;
+  }
+  #cameraPick button {
+    min-height: 36px;
+  }
+  .frequency svg {
+    width: 3.4em;
+  }
+  .metrics label,
+  .frequency label {
+    margin-bottom: 0.22em;
+    font-size: 12px;
+  }
+  #message,
+  #passNote {
+    font-size: 13px;
+    max-width: 60vw;
+    bottom: calc(var(--rise) + 88px);
+    white-space: nowrap;
+  }
+  #compass {
+    width: clamp(178px, 27vw, 289px);
+    top: var(--top);
+  }
+  #heading {
+    font-size: 15px;
+  }
+  .tape {
+    width: 65px;
+    font-size: 12px;
+    left: 4vw;
+  }
+  #altScale {
+    right: 4vw;
+  }
+}
+@media (max-width: 780px) {
+  #ladders {
+    display: none;
+  }
+  body[data-tapes] .metrics {
+    display: flex;
+  }
+  .frequency svg {
+    display: none;
+  }
+  .metrics,
+  .frequency {
+    --unit: 13px;
+    --readout: 32px;
+  }
+  .metrics b,
+  .frequency b {
+    line-height: 1;
+  }
+  .zone {
+    max-width: 27vw;
+  }
+  body[data-airborne] #primary {
+    min-height: 36px;
+    height: 37px;
+    font-size: 13px;
+  }
+  body[data-airborne] #flightControls #drive {
+    gap: 6px;
+  }
+}
+@media (pointer: coarse), (max-width: 640px) {
+  #bank {
+    display: none;
+  }
+  .actions kbd,
+  #drive kbd {
+    display: none;
+  }
+  .actions button {
+    min-width: 40px;
+  }
+  #camChoices {
+    margin-left: 0;
+    min-width: 37px;
+  }
+  #joysticks {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    left: var(--left);
+    right: var(--right);
+    bottom: calc(var(--rise) + 82px);
+    pointer-events: none;
+  }
+  .stick {
+    position: relative;
+    pointer-events: auto;
+    display: grid;
+    place-items: center;
+    width: clamp(88px, min(16vw, 24vh), 142px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #140b0015, #140b0031);
+    border: 1px solid #ffebc8a6;
+    touch-action: none;
+  }
+  .stick:before,
+  .stick:after {
+    content: '';
+    position: absolute;
+    background: #fff2d88a;
+    height: 1px;
+    width: 91%;
+    pointer-events: none;
+  }
+  .stick:after {
+    transform: rotate(90deg);
+  }
+  .stick i {
+    background: #fff3d9a6;
+    border: 1px solid #f8ead6d9;
+    width: 30%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow: 0 0 10px #1509012b;
+  }
+  .stick span {
+    position: absolute;
+    bottom: calc(100% + 5px);
+    font-size: 11px;
+    color: var(--ink);
+    text-shadow: var(--text-shadow);
+    letter-spacing: 0.05em;
+  }
+  .stick:active {
+    border-color: var(--gold);
+  }
+  .stick:active i {
+    background: var(--gold);
+  }
+  #flightControls {
+    pointer-events: none;
+  }
+  .actions,
+  #drive {
+    pointer-events: auto;
+  }
+  body[data-airborne] #message,
+  body[data-airborne] #passNote {
+    max-width: 52vw;
+    white-space: normal;
+    bottom: calc(var(--rise) + 71px);
+    font-size: 13px;
+  }
+  #ladders {
+    display: none;
+  }
+  body[data-tapes] .metrics {
+    display: flex;
+  }
+}
+@media (max-width: 640px) {
+  body {
+    --readout: 31px;
+  }
+  header {
+    z-index: 2;
+  }
+  #pauseFlight {
+    height: 38px;
+    gap: 6px;
+    padding: 0 10px;
+  }
+  #camera svg,
+  #guide svg {
+    width: 21px;
+    height: 21px;
+  }
+  #compass {
+    top: calc(var(--top) + 40px);
+    width: clamp(200px, 60vw, 288px);
+  }
+  .zone {
+    max-width: 47vw;
+    min-height: 36px;
+    font-size: 13px;
+    gap: 0.55em;
+  }
+  #place {
+    font-size: 12px;
+    right: calc(var(--right) + var(--btn) + 11px);
+    gap: 0.4em;
+  }
+  #place i {
+    border-width: 1px;
+    font-size: 19px;
+  }
+  #place b {
+    font-size: 14px;
+  }
+  body[data-airborne] #flightControls {
+    bottom: var(--rise);
+    width: max-content;
+    gap: 7px;
+  }
+  body[data-airborne] #flightControls .actions {
+    gap: 1px;
+  }
+  body[data-airborne] #primary {
+    width: auto;
+    min-width: 96px;
+  }
+  .metrics,
+  .frequency {
+    bottom: calc(var(--rise) + 68px);
+  }
+  .metrics {
+    gap: 2.15em;
+  }
+  .frequency {
+    text-align: right;
+  }
+  .frequency b {
+    font-size: 26px;
+  }
+  .metrics small,
+  .frequency small {
+    font-size: 12px;
+  }
+  body[data-airborne] #joysticks {
+    bottom: calc(var(--rise) + 142px);
+  }
+  body[data-airborne] #message,
+  body[data-airborne] #passNote,
+  body[data-cockpit] #message,
+  #message {
+    font-size: 12px;
+    max-width: 88vw;
+    width: max-content;
+    white-space: normal;
+    bottom: auto;
+    top: calc(var(--top) + 112px);
+  }
+  body[data-course] #message,
+  body[data-course] #passNote {
+    top: auto;
+    bottom: calc(var(--rise) + 133px);
+  }
+  .stick {
+    width: clamp(78px, min(24vw, 16vh), 116px);
+  }
+  body[data-large] :is(.metrics, .frequency) {
+    --readout: 36px;
+  }
+  body[data-large] .frequency b {
+    font-size: 29px;
+  }
+  #camChoices {
+    min-width: 31px;
+  }
+}
+@media (max-height: 550px) and (min-width: 641px) {
+  body {
+    --readout: 31px;
+    --size: 12px;
+    --unit: 14px;
+  }
+  #message,
+  #passNote {
+    bottom: calc(var(--rise) + 66px);
+    max-width: 55vw;
+    white-space: normal;
+    font-size: 12px;
+  }
+  .metrics,
+  .frequency {
+    --readout: 32px;
+    gap: 1.7em;
+  }
+  #joysticks {
+    bottom: calc(var(--rise) + 71px);
+  }
+  .stick {
+    width: clamp(68px, 25vh, 108px);
+  }
+  .frequency svg {
+    display: none;
+  }
+  body[data-airborne] #primary {
+    min-width: 92px;
+    height: 38px;
+  }
+  .zone {
+    font-size: 13px;
+  }
+}
+@media (max-height: 480px) and (max-width: 640px) {
+  #compass,
+  .stick span {
+    display: none;
+  }
+  body[data-airborne] #joysticks {
+    bottom: calc(var(--rise) + 64px);
+  }
+  .stick {
+    width: min(22vh, 84px);
+  }
+  .metrics,
+  .frequency {
+    bottom: var(--rise);
+  }
+  .metrics {
+    gap: 1em;
+  }
+  .metrics,
+  .frequency {
+    --readout: 24px;
+  }
+  .metrics label,
+  .frequency label {
+    font-size: 10px;
+  }
+  .metrics > div + div:before {
+    display: none;
+  }
+  .frequency b {
+    font-size: 21px;
+  }
+  body[data-airborne] #primary {
+    font-size: 12px;
+    min-width: 76px;
+    padding: 0 8px;
+  }
+  body[data-airborne] #flightControls :is(#camera, #camChoices, #guide) {
+    min-height: 36px;
+    min-width: 30px;
+  }
+  #message,
+  body[data-course] #message,
+  body[data-airborne] #message,
+  body[data-airborne] #passNote {
+    top: auto;
+    bottom: calc(var(--rise) + 64px);
+    max-width: 52vw;
+  }
+}
+
+@media (max-width: 640px) and (min-height: 481px) {
+  body[data-course] #compass {
+    top: calc(var(--top) + 59px);
+  }
+  body[data-course] :is(#message, #passNote) {
+    max-width: calc(100vw - 2 * clamp(78px, min(24vw, 16vh), 116px) - 48px);
+    width: max-content;
+    line-height: 1.45;
+    bottom: calc(var(--rise) + 135px);
+  }
+}

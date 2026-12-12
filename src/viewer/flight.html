@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>扑翼机 · 阿拉基斯飞行场</title>
+    <style>
+      /*CSS*/
+    </style>
+  </head>
+  <body data-mode="flight">
+    <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="sigil" viewBox="0 0 54 44">
+        <g stroke="currentColor" stroke-width="1.55" fill="none">
+          <path d="m27 12 3 8-3 17-3-17Z" fill="currentColor" />
+          <path
+            id="feathers"
+            d="M23 15 4 4l6 8 13 6M22 21 2 13l7 7 13 4M22 27l-16-5 7 6 9 2M22 33l-8-2 8 6"
+          />
+          <use href="#feathers" transform="translate(54 0) scale(-1 1)" />
+        </g>
+      </symbol>
+      <symbol id="stroke" viewBox="-52 -25 104 50">
+        <path fill="currentColor" d="M0-14 3-7V6L0 18-3 6V-7Z" />
+        <path
+          id="span"
+          fill="currentColor"
+          d="M-6 -10L-50 -21l5 6L-6 -6Z M-6 -4L-44 -11l5 6L-6 0Z M-6 2L-38 -1l5 6L-6 6Z M-6 8L-32 9l5 6L-6 12Z"
+        />
+        <use href="#span" transform="scale(-1,1)" />
+      </symbol>
+      <symbol id="menuIcon" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h12" /></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-7 7 7-7 7" /></symbol>
+      <symbol id="flightmark" viewBox="0 0 24 24"><path d="M12 2 3 21 12 17 21 21Z M12 9v8" /></symbol>
+      <symbol id="gateIcon" viewBox="0 0 24 24">
+        <path d="M5.5 18a9 9 0 1 1 13 0M8.6 15.5a5.3 5.3 0 1 1 6.8 0M12 12v10" />
+      </symbol>
+      <symbol id="screen" viewBox="0 0 24 24"><path d="M3 5h18v14H3Z M10 8l5 4-5 4Z" /></symbol>
+      <symbol id="frameIcon" viewBox="0 0 24 24">
+        <path d="M9 3H3v6M15 3h6v6M9 21H3v-6m12 6h6v-6" />
+        <circle cx="12" cy="12" r="4" />
+      </symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></symbol>
+      <symbol id="volume" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-5v16l-5-5H3Z M16 8q4 4 0 8 M19 5q7 7 0 14" />
+      </symbol>
+      <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m-6 0 6-6" /></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></symbol>
+      <symbol id="sliders" viewBox="0 0 24 24">
+        <path d="M3 6h10m4 0h4M3 12h3m4 0h11M3 18h12m4 0h2" />
+        <circle cx="15" cy="6" r="2" />
+        <circle cx="8" cy="12" r="2" />
+        <circle cx="17" cy="18" r="2" />
+      </symbol>
+      <symbol id="cameraIcon" viewBox="0 0 24 24">
+        <path d="M2 7h5l2-3h6l2 3h5v13H2Z" />
+        <circle cx="12" cy="13" r="4" />
+      </symbol>
+      <symbol id="keys" viewBox="0 0 24 24">
+        <rect x="1.5" y="5" width="21" height="14" rx="2" />
+        <path
+          d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15.3h8"
+        />
+      </symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></symbol>
+      <symbol id="start" viewBox="0 0 24 24"><path d="M8 5 19 12 8 19Z" fill="currentColor" /></symbol>
+      <symbol id="pause" viewBox="0 0 24 24">
+        <path d="M7 5h3v14H7Zm7 0h3v14h-3Z" fill="currentColor" />
+      </symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></symbol>
+      <symbol id="wing" viewBox="0 0 24 24"><path d="M2 19 8 8 22 3 15 14Z M8 18l11-5" /></symbol>
+    </svg>
+
+    <main id="world" aria-label="三维飞行场"><div id="tags" hidden></div></main>
+    <div class="shade"></div>
+    <header>
+      <div class="brand">
+        <svg aria-hidden="true"><use href="#sigil" /></svg>
+        <div>
+          <h1>厄崔迪扑翼机</h1>
+          <small>ATREIDES &nbsp; / &nbsp; ORNITHOPTER</small>
+        </div>
+      </div>
+      <div class="flightMenu">
+        <button
+          id="checkToggle"
+          aria-expanded="false"
+          aria-controls="checks"
+          aria-labelledby="checkSummary"
+          title="起飞检查"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m8 12 3 3 5-6" />
+          </svg>
+          <span id="checkSummary" aria-live="polite">起飞就绪</span>
+          <svg aria-hidden="true"><use href="#down" /></svg>
+        </button>
+        <dl id="checks" aria-label="起飞检查" hidden>
+          <div>
+            <dt>舱窗</dt>
+            <dd id="checkCabin">关闭</dd>
+          </div>
+          <div>
+            <dt>坡道</dt>
+            <dd id="checkRamp">收起</dd>
+          </div>
+          <div>
+            <dt>滑橇</dt>
+            <dd id="checkGear">放下</dd>
+          </div>
+        </dl>
+        <button
+          id="pauseFlight"
+          title="飞行菜单"
+          aria-label="飞行菜单"
+          aria-haspopup="dialog"
+          aria-controls="pauseBox"
+        >
+          <svg><use href="#menuIcon" /></svg><span>飞行菜单</span><kbd>Esc</kbd>
+        </button>
+      </div>
+      <button id="stunt" class="show-only" title="从高空转向开始播放俯冲特技">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 4c7 0 7 15 14 15h4m-4-4 4 4-4 4M9 3l1.5 3 3-1.5" />
+        </svg>
+        俯冲特技
+      </button>
+    </header>
+    <output id="fps" aria-label="渲染帧率">— FPS</output>
+    <div id="message" role="status"></div>
+    <div id="steering" hidden><i></i></div>
+    <div id="compass" hidden>
+      <svg viewBox="-225 0 450 49" aria-hidden="true">
+        <defs>
+          <pattern id="marks" x="0" y="0" width="90" height="48" patternUnits="userSpaceOnUse">
+            <path
+              d="M1 28v14 M10 28v5 M19 28v5 M28 28v5 M37 28v5 M46 28v9 M55 28v5 M64 28v5 M73 28v5 M82 28v5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.45"
+            />
+          </pattern>
+        </defs>
+        <g id="ticks"><rect x="-270" y="0" width="3780" height="48" fill="url(#marks)" /></g>
+      </svg>
+      <span id="homeMark" hidden></span><b id="heading">000°</b>
+    </div>
+    <div id="bank" aria-hidden="true" hidden>
+      <svg viewBox="-100 -105 200 105">
+        <path id="rollMarks" d="M-80 -33 A87 87 0 0 1 80 -33" />
+        <path d="M-78 -16h24l10 7h13m62 0h13l10-7h24" />
+        <path d="M-6 -96H6L0 -87Z" fill="currentColor" stroke="none" />
+        <g id="attitude">
+          <path d="M-4 -66H4L0 -77Z" fill="currentColor" />
+          <use href="#stroke" x="-30" y="-38" width="60" height="30" stroke="none" />
+        </g>
+      </svg>
+    </div>
+    <div id="ladders" hidden>
+      <div id="speedScale" class="tape">
+        <div class="legend">地速</div>
+        <svg viewBox="0 0 112 282" aria-hidden="true"></svg><b></b><small>m/s</small>
+      </div>
+      <div id="altScale" class="tape">
+        <div class="legend">离地高度</div>
+        <svg viewBox="0 0 112 282" aria-hidden="true"></svg><b></b><small>m AGL</small>
+      </div>
+    </div>
+
+    <section id="trial" hidden aria-label="峡谷计时">
+      <div class="progress">
+        <small>北部峡谷</small>
+        <strong id="gates">00 / 12</strong><span id="gateLabel">已通过</span>
+        <div id="segments"></div>
+      </div>
+      <div class="timing">
+        <output id="elapsed" aria-live="off">00:00.00</output><span id="penalties">罚时 0 秒</span>
+      </div>
+      <div id="startHint">
+        <div><span>2.43 KM</span><span id="best"></span></div>
+        <p id="raceKeys"><kbd data-key="left">A</kbd><kbd data-key="right">D</kbd> 左右侧移　穿过蓝色航门</p>
+        <p id="raceTouch">右杆左右侧移，穿过蓝色航门</p>
+      </div>
+    </section>
+    <output id="passNote" aria-live="polite"></output>
+    <div id="target" hidden>
+      <div><b></b><span></span></div>
+      <i></i>
+    </div>
+    <section id="finish" hidden aria-labelledby="finishTitle">
+      <div>
+        <div class="eyebrow">NORTH CANYON　 /　 2.43 KM</div>
+        <h2 id="finishTitle">峡谷穿越完成</h2>
+        <output id="result"></output>
+        <div id="record"></div>
+        <div id="gateReview" aria-label="逐门结果"></div>
+        <p id="breakdown"></p>
+        <p id="comparison" hidden></p>
+        <div class="conclusion">
+          <button id="replay" class="solid">再飞一次 <kbd>Enter</kbd></button>
+          <button id="back">
+            返回自由飞行<svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+    <div id="fly" class="air">
+      <div id="flightHud" class="flight-only">
+        <div class="apron">
+          <h2>阿拉基斯</h2>
+          <p>
+            <span id="runway">北部起降坪</span><span aria-hidden="true">/</span
+            ><span id="context">自由飞行</span>
+          </p>
+        </div>
+        <div class="zone"><span id="stage">停机</span><output id="sink" hidden></output></div>
+        <button id="place" disabled><i></i><span>起降坪</span><b>0 m</b></button>
+        <div class="metrics">
+          <div><label>地速</label><b id="speed">0</b><small>m/s</small></div>
+          <div><label>离地高度</label><b id="alt">0</b><small>m</small></div>
+        </div>
+        <div class="frequency">
+          <svg aria-hidden="true"><use href="#stroke" /></svg>
+          <div><label>振翅频率</label><b id="freq">0.0</b><small>Hz</small></div>
+        </div>
+        <div id="flightControls">
+          <div id="drive">
+            <button id="primary" class="solid"><kbd>空格</kbd><span>一键起飞</span></button>
+          </div>
+          <button id="dive" hidden aria-pressed="false" aria-label="俯冲">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 9 6 9-6M3 12l9 6 9-6" /></svg>
+            <kbd data-key="dive">R</kbd><span>俯冲</span>
+          </button>
+          <div class="actions">
+            <div class="cameraline">
+              <button id="camera" title="切换视角 · C">
+                <svg><use href="#cameraIcon" /></svg><span>自由环视</span><kbd data-key="camera">C</kbd>
+              </button>
+              <button
+                id="camChoices"
+                aria-label="选择相机"
+                aria-controls="cameraPick"
+                aria-describedby="cameraName"
+                aria-expanded="false"
+                title="选择相机"
+              >
+                <svg aria-hidden="true"><use href="#cameraIcon" /></svg>
+                <span id="cameraName">自由环视</span><kbd data-key="camera">C</kbd>
+                <svg aria-hidden="true"><use href="#down" /></svg>
+              </button>
+              <div id="cameraPick" role="group" aria-label="选择相机" hidden></div>
+            </div>
+            <button id="guide" aria-label="操作指南">
+              <svg><use href="#keys" /></svg><span>操作指南</span><kbd>?</kbd>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="touch flight-only" id="joysticks">
+        <div class="stick" data-left="1"><span>转向 / 升降</span><i></i></div>
+        <div class="stick"><span>平移 / 前进</span><i></i></div>
+      </div>
+      <div class="show-only" id="transport">
+        <div><small id="shotNumber">01</small><span id="shotName">翼根检查</span></div>
+        <button class="icon" id="play" title="播放或暂停" aria-label="播放或暂停">
+          <svg><use href="#pause" /></svg>
+        </button>
+        <input id="scrub" type="range" aria-label="演示时间" min="0" step=".001" value="0" />
+        <output id="time"></output>
+        <button id="flyNow">接管驾驶</button>
+      </div>
+    </div>
+    <aside id="lab">
+      <div class="labtitle">
+        <svg><use href="#wing" /></svg>
+        <h2>部件控制</h2>
+        <button class="icon" aria-label="重置实验" id="labReset" title="重置实验">
+          <svg><use href="#reset" /></svg>
+        </button>
+      </div>
+      <div class="choices" id="labswitch">
+        <button data-panel="foil" aria-pressed="true">机翼</button><button data-panel="mech">机身</button
+        ><button data-panel="split">分解</button>
+      </div>
+      <div class="labpane" id="foil">
+        <label class="selection"
+          >控制对象<select id="which" aria-label="选择机翼">
+            <option value="all">全部八翼</option>
+          </select></label
+        >
+        <div data-controls="hz amplitude spread phaseLag twist"></div>
+        <div id="phaseBlock" hidden>
+          <div><span>振翅相位</span><output id="phaseValue">0°</output></div>
+          <div>
+            <button id="phaseMinus" aria-label="后退十五度" title="后退十五度 · ,">−</button
+            ><input
+              type="range"
+              id="phase"
+              min="0"
+              max="360"
+              step="1"
+              value="0"
+              aria-label="振翅相位"
+            /><button id="phasePlus" aria-label="前进十五度" title="前进十五度 · .">+</button>
+          </div>
+        </div>
+        <button class="row" id="labSlow" aria-pressed="false">慢动作　1 / 20<kbd>T</kbd><i></i></button>
+      </div>
+      <div class="labpane" id="mech" hidden>
+        <div data-controls="hatchL hatchR gear ramp gimbal vector"></div>
+        <button id="cycle" class="solid">联动演示</button>
+      </div>
+      <div class="labpane" id="split" hidden>
+        <div data-controls="explode"></div>
+        <button id="disassemble" class="solid">展开总成</button
+        ><button class="row" id="labels" aria-pressed="true">部件标注<i></i></button>
+        <p id="featureCaption">点击编号查看部件，再次点击回到全景。</p>
+        <button id="unfocus" hidden>返回全景</button>
+      </div>
+      <div class="labfoot">
+        <button class="row" id="labWire" aria-pressed="false">网格线框<i></i></button>
+        <button id="labPlay" class="solid">
+          <svg><use href="#pause" /></svg><span>暂停振翅</span>
+        </button>
+      </div>
+    </aside>
+    <div class="labviews" id="labviews">
+      <button data-view="angle">透视</button><button data-view="front">正面</button
+      ><button data-view="side">侧面</button><button data-view="top">俯视</button
+      ><button data-view="root">翼根</button><button id="labFold">收起</button>
+    </div>
+
+    <dialog id="pauseBox" hidden aria-labelledby="menuTitle">
+      <div id="menuCard">
+        <div class="menuHeading">
+          <div class="eyebrow">ATREIDES　 /　 <span id="modeNumber">01</span></div>
+          <h2 id="menuTitle">飞行菜单</h2>
+        </div>
+        <button id="resume" class="solid" autofocus><span>继续驾驶</span><kbd>Esc</kbd></button>
+        <nav aria-label="切换模式">
+          <h3>切换模式</h3>
+          <button data-tab="flight" aria-pressed="true">
+            <svg><use href="#flightmark" /></svg>自由飞行<small>01</small>
+          </button>
+          <button data-tab="course">
+            <svg><use href="#gateIcon" /></svg>峡谷计时<small>02</small>
+          </button>
+          <button data-tab="lab">
+            <svg><use href="#wing" /></svg>机械实验室<small>03</small>
+          </button>
+          <button data-tab="show">
+            <svg><use href="#screen" /></svg>飞行演示<small>04</small>
+          </button>
+        </nav>
+        <div class="menuActions">
+          <button id="resetPause" class="flight-only">
+            <svg><use href="#reset" /></svg><span>返回起降坪</span>
+          </button>
+          <button class="flight-only" id="assistMenu">
+            <svg><use href="#flightmark" /></svg>飞行辅助
+          </button>
+          <button id="manual">
+            <svg><use href="#keys" /></svg>操作指南
+          </button>
+        </div>
+        <div class="menuFoot">
+          <button id="settings" aria-controls="preferences" aria-expanded="false">
+            <svg><use href="#sliders" /></svg>显示设置
+          </button>
+          <button class="flight-only" id="configure">按键设置</button>
+          <button id="audio" class="icon" aria-pressed="false" title="开关声音 · V" aria-label="开启声音">
+            <svg><use href="#mute" /></svg>
+          </button>
+          <button id="fullscreen" class="icon" title="全屏" aria-label="全屏">
+            <svg><use href="#expand" /></svg>
+          </button>
+        </div>
+      </div>
+      <aside id="preferences" hidden aria-label="显示设置">
+        <div class="dialogtitle">
+          <h2>显示设置</h2>
+          <button id="closeSettings" class="icon" aria-label="关闭设置">
+            <svg><use href="#cross" /></svg>
+          </button>
+        </div>
+        <h3>画面质量</h3>
+        <div class="choices" id="quality">
+          <button data-q="-1">自动</button><button data-q="0">流畅</button><button data-q="1">均衡</button
+          ><button data-q="2">精细</button>
+        </div>
+        <output id="pixels"></output>
+        <h3 id="capTitle">帧率上限</h3>
+        <div class="choices" id="cap" aria-labelledby="capTitle">
+          <button data-cap="0">显示器</button><button data-cap="60">60 FPS</button
+          ><button data-cap="30">30 FPS</button>
+        </div>
+        <label class="range"
+          ><div title="设为 0 时始终显示清晰翼片">高速翼影<output id="blurValue">100%</output></div>
+          <input type="range" min="0" max="150" step="5" id="blur" aria-label="高速翼影" value="100"
+        /></label>
+        <label class="range"
+          ><div title="点击菜单扬声器开启声音">音量<output id="volumeValue">65%</output></div>
+          <input type="range" min="0" max="100" step="1" id="volumeLevel" aria-label="音量" value="65"
+        /></label>
+
+        <h3>飞行界面</h3>
+        <button id="instruments" class="row" aria-pressed="false">辅助速度与高度标尺<i></i></button>
+        <button id="cabinHud" class="row" aria-pressed="false">驾驶舱保留辅助读数<i></i></button>
+        <button id="large" class="row" aria-pressed="false">放大读数<i></i></button>
+        <button id="contrast" class="row" aria-pressed="false">增强对比度<i></i></button>
+        <button id="stable" class="row" aria-pressed="false">稳定镜头<i></i></button>
+        <button id="reduce" class="row" aria-pressed="false">减少界面动效<i></i></button>
+        <button id="showFps" class="row" aria-pressed="false">显示帧率<i></i></button>
+        <button id="mouse" class="row" aria-pressed="false">
+          鼠标转向 <kbd data-key="mouse">M</kbd><i></i>
+        </button>
+        <button id="minimal" class="row">隐藏界面 <kbd data-key="clean">U</kbd></button>
+        <button id="restart" class="row">
+          <span>重置飞行位置</span><svg><use href="#reset" /></svg>
+        </button>
+      </aside>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpTitle">
+      <div class="dialogtitle">
+        <div>
+          <div class="eyebrow">PILOT　 /　 CONTROLS</div>
+          <h2 id="helpTitle">操作指南</h2>
+        </div>
+        <button id="dismiss" class="icon" aria-label="关闭指南" autofocus>
+          <svg><use href="#cross" /></svg>
+        </button>
+      </div>
+      <nav id="pilotTabs" class="choices" aria-label="飞行操作分类">
+        <button data-guide="learn">上手</button>
+        <button data-guide="assist">飞行辅助</button>
+        <button data-guide="airframe">机体控制</button>
+        <button data-guide="bindings">按键设置</button>
+      </nav>
+      <p id="helpIntro"></p>
+      <div id="learn">
+        <div id="keymap"></div>
+        <div class="helpfoot">
+          <p id="viewHelp"></p>
+          <details id="moreDevices">
+            <summary>更多操作、触屏与手柄</summary>
+            <p id="extraKeys"></p>
+            <p>触屏左杆转向和升降，右杆平移和前进。上推超过外圈加速。</p>
+            <p>手柄　A 起飞　B 着陆　X 悬停　Y 换镜头　LB 定速　RT 加力　<span id="padDive">LT 俯冲</span></p>
+            <p>Start 打开或继续，方向键选择，A 确认，B 返回。</p>
+          </details>
+        </div>
+      </div>
+      <div id="pilotActions" hidden></div>
+      <div id="bindings" hidden>
+        <div class="pilotChoices">
+          <div>
+            <h3>操控预设</h3>
+            <div class="choices">
+              <button data-profile="simple">简化驾驶</button>
+              <button data-profile="full">高级驾驶</button>
+            </div>
+          </div>
+          <div>
+            <h3>俯冲操作</h3>
+            <div class="choices">
+              <button data-toggle="hold">按住</button>
+              <button data-toggle="toggle">切换</button>
+            </div>
+          </div>
+        </div>
+        <div class="bindingTools">
+          <span id="bindNote" role="status"></span>
+          <button id="defaults">恢复本预设</button>
+        </div>
+        <div id="keyRows"></div>
+        <p class="helpfoot">
+          Esc 打开菜单，? 查看指南，数字 1 至 5 直达机位，Enter 重飞。实验室与演示保留 P 和空格。
+        </p>
+      </div>
+    </dialog>
+    <button id="restore" aria-label="恢复界面" hidden>显示界面　U</button>
+    <div id="loading" role="status">
+      <svg><use href="#sigil" /></svg><strong>厄崔迪扑翼机</strong><i></i><span>正在载入飞行场</span>
+    </div>
+    <script id="lite" type="application/octet-stream">
+      __LITE__
+    </script>
+    <script id="detail" type="application/octet-stream">
+      __DETAIL__
+    </script>
+    <script>
+      __CODE__
+    </script>
+  </body>
+</html>

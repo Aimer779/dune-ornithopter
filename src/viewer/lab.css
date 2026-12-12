@@ -1,0 +1,632 @@
+/* Reserve the panel in CSS pixels so the canvas and its projected anchors share a viewport. */
+body[data-mode='lab'] {
+  --lab-gap: clamp(14px, 1.65vw, 32px);
+  --lab-end: max(var(--lab-gap), env(safe-area-inset-right, 0px));
+  --lab-side: clamp(304px, 24vw, 390px);
+  --lab-top: calc(var(--safe-top, 0px) + 72px);
+  --lab-foot: calc(var(--safe-bottom, 0px) + var(--lab-gap));
+  --lab-rail: 48px;
+  --lab-right: 0px;
+  --lab-below: 0px;
+  --lab-edge: #e4dcc340;
+  --lab-paper: #fff8eb;
+  --lab-gold: #f4c88c;
+  --lab-surface: #101518f5;
+  --lab-font: 14px;
+  background: #14191d;
+}
+body[data-mode='lab'][data-large] {
+  --lab-font: 16px;
+}
+body[data-mode='lab'][data-contrast] {
+  --lab-surface: #070b0e;
+  --lab-edge: #fff8eb9e;
+  --lab-gold: #ffdc99;
+  --lab-paper: #fff;
+}
+body[data-mode='lab']:not([data-folded], [data-clean]) {
+  --lab-right: calc(var(--lab-side) + var(--lab-gap) + var(--lab-end));
+}
+body[data-mode='lab'] #world {
+  inset: 0 var(--lab-right) var(--lab-below) 0;
+}
+#lab,
+#labviews {
+  position: absolute;
+  z-index: 4;
+  background: var(--lab-surface);
+  color: var(--lab-paper);
+  font: var(--lab-font)/1.4 var(--body);
+  border: 1px solid var(--lab-edge);
+  border-radius: 5px;
+  box-shadow: 0 14px 42px #05070842;
+}
+#lab {
+  top: var(--lab-top);
+  right: var(--lab-end);
+  width: var(--lab-side);
+  max-height: calc(100dvh - var(--lab-top) - var(--lab-foot));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lab-edge) transparent;
+  padding: clamp(15px, 1.45vw, 25px);
+}
+#lab .labtitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#lab .labtitle > svg {
+  color: var(--lab-gold);
+  width: 24px;
+  height: 24px;
+}
+#lab .labtitle h2 {
+  margin: 0;
+  font-size: 1.28em;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+}
+#labReset {
+  margin-left: auto;
+  color: var(--muted);
+}
+#labReset:hover {
+  color: var(--lab-gold);
+}
+#labswitch {
+  display: flex;
+  margin: 15px 0;
+}
+#labswitch button {
+  height: 36px;
+  font-size: 1em;
+}
+#lab .selection,
+#lab .range > div,
+#phaseBlock > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#lab .selection {
+  min-height: 38px;
+}
+#which {
+  min-width: 8.5em;
+  max-width: 65%;
+  padding: 6px 9px;
+  font: inherit;
+  color: var(--lab-gold);
+  background: #1b2124;
+  border: 1px solid var(--lab-edge);
+  border-radius: 3px;
+}
+#lab .range {
+  display: block;
+  font-size: 1em;
+  margin: 10px 0 0;
+}
+#lab .lab-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  height: 29px;
+  color: var(--lab-gold);
+  background: #ffffff08;
+  border: 1px solid var(--lab-edge);
+  border-radius: 3px;
+  font: 500 1.08em/1 var(--num);
+  font-variant-numeric: tabular-nums;
+  cursor: text;
+}
+#lab .lab-number:focus-within {
+  background: #f4c88c12;
+  border-color: var(--lab-gold);
+  box-shadow: 0 0 0 2px #f4c88c1a;
+}
+#lab .lab-number input {
+  appearance: textfield;
+  font: inherit;
+  width: 5.3ch;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  text-align: right;
+  user-select: text;
+}
+#lab .lab-number input::-webkit-inner-spin-button,
+#lab .lab-number input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+#lab .lab-number span {
+  width: 1.3em;
+  font-size: 0.84em;
+  opacity: 0.9;
+}
+#lab input[type='range'] {
+  min-width: 0;
+  height: 21px;
+  margin: 0;
+  touch-action: pan-y;
+}
+#lab :is(input[type='range'], button, select):focus-visible,
+#labviews button:focus-visible {
+  outline-offset: 2px;
+}
+#lab .row {
+  min-height: 0;
+  height: 43px;
+  font-size: 1em;
+}
+#lab .solid {
+  width: 100%;
+  min-height: 42px;
+  font-size: 1em;
+  letter-spacing: 0.09em;
+}
+#lab .labfoot {
+  display: grid;
+  gap: 8px;
+}
+#lab .labpane {
+  padding: 0;
+}
+#labSlow,
+#cycle,
+#disassemble {
+  margin: 10px 0;
+}
+#phaseBlock {
+  margin-top: 8px;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--lab-edge);
+  font-size: inherit;
+}
+#phaseBlock button {
+  flex: 0 0 34px;
+  height: 34px;
+  color: var(--lab-gold);
+  font: 20px var(--num);
+}
+#phaseBlock button:hover {
+  background: #ffffff0d;
+}
+
+/* Camera controls stay accessible even with the parameter panel folded away. */
+#labviews {
+  bottom: calc(var(--lab-below) + var(--lab-foot));
+  left: calc((100% - var(--lab-right)) / 2);
+  transform: translateX(-50%);
+  width: min(35em, 100% - var(--lab-right) - 2 * var(--lab-gap));
+  height: var(--lab-rail);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) 1.65fr;
+  align-items: stretch;
+  padding: 4px;
+  gap: 2px;
+  white-space: nowrap;
+}
+#labviews button {
+  font: inherit;
+  border-radius: 2px;
+  letter-spacing: 0.04em;
+}
+#labviews button[aria-pressed='true'] {
+  color: var(--lab-gold);
+  background: #f4c88c1c;
+  box-shadow: inset 0 -2px var(--lab-gold);
+}
+#labviews #labFold {
+  display: flex;
+  gap: 0.65em;
+  border-left: 1px solid var(--lab-edge);
+  color: var(--lab-gold);
+}
+#labFold::after {
+  content: '';
+  width: 0.45em;
+  height: 0.45em;
+  border: solid currentColor;
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+#labFold[aria-expanded='false']::after {
+  transform: rotate(225deg);
+}
+body[data-mode='lab'][data-folded] :is(#lab, #split) {
+  display: contents;
+}
+body[data-folded] #lab :is(.labtitle, #labswitch, #foil, #mech, .labfoot, #disassemble, [data-controls]) {
+  display: none;
+}
+
+/* Exploded assembly. The legend stays usable when the callouts are toggled off. */
+#assemblyHead {
+  display: none;
+}
+#assemblyCaption {
+  display: grid;
+  gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid var(--lab-edge);
+}
+#featureCaption {
+  color: var(--lab-paper);
+  line-height: 1.75;
+  margin: 0;
+  font-size: 1em;
+}
+#featureCaption strong {
+  font-size: 1.14em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--lab-gold);
+}
+#lab #unfocus {
+  width: auto;
+  height: 34px;
+  padding: 0 13px;
+  border: 1px solid #f4c88c8f;
+  border-radius: 3px;
+  color: var(--lab-gold);
+}
+body[data-folded] #lab :is(#assemblyHead, #assemblyCaption, #labels) {
+  position: absolute;
+  z-index: 3;
+}
+body[data-folded] #assemblyHead {
+  display: block;
+  top: var(--lab-top);
+  left: max(var(--lab-gap), env(safe-area-inset-left, 0px));
+  pointer-events: none;
+  padding: 6px 0 0 17px;
+  text-shadow: 0 1px 4px #000b;
+}
+#assemblyHead::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 32px;
+  height: 32px;
+  border: solid var(--lab-gold);
+  border-width: 1px 0 0 1px;
+  opacity: 0.65;
+}
+#assemblyHead h2 {
+  margin: 0;
+  color: var(--lab-paper);
+  font-size: clamp(19px, 1.8vw, 30px);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+#assemblyHead span {
+  display: block;
+  margin-top: 4px;
+  color: var(--lab-gold);
+  font: 500 0.91em var(--num);
+  letter-spacing: 0.15em;
+}
+#assemblyHead em {
+  font-style: normal;
+}
+body[data-folded] #lab #labels {
+  top: var(--lab-top);
+  right: var(--lab-end);
+  width: auto;
+  height: 40px;
+  padding: 0 13px;
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-edge);
+  border-radius: 3px;
+}
+body[data-folded] #assemblyCaption {
+  display: flex;
+  align-items: center;
+  border: 0;
+  padding: 0;
+  gap: 20px;
+}
+body[data-folded] #assemblyCaption:not([data-selected]) {
+  pointer-events: none;
+  top: calc(var(--lab-top) + 45px);
+  right: var(--lab-end);
+  text-shadow: 0 1px 5px #090a0b;
+}
+body[data-folded] #labels[aria-pressed='false'] ~ #assemblyCaption:not([data-selected]) {
+  display: none;
+}
+body[data-folded] #assemblyCaption[data-selected] {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(var(--lab-foot) + var(--lab-rail) + 12px);
+  width: min(660px, 100% - 2 * var(--lab-gap));
+  padding: 15px 20px;
+  justify-content: space-between;
+  background: var(--lab-surface);
+  border-left: 3px solid var(--lab-gold);
+  box-shadow: 0 5px 26px #06070938;
+  font-size: 1.1em;
+}
+
+/* These insets are read once per layout change by the label placement pass. */
+#tags {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+  padding-top: calc(var(--lab-top) + 6px);
+  padding-bottom: calc(var(--lab-foot) + var(--lab-rail) + 12px);
+}
+body[data-folded] #tags {
+  padding-top: calc(var(--lab-top) + 78px);
+}
+body[data-folded] #tags[data-focused] {
+  padding-bottom: calc(var(--lab-foot) + var(--lab-rail) + 115px);
+}
+#tags .tag {
+  pointer-events: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--tag-w);
+  height: var(--tag-h);
+  gap: 0.62em;
+  padding: 0;
+  overflow: visible;
+  background: #10161bec;
+  border: 1px solid #fff6df61;
+  color: var(--lab-paper);
+  border-radius: 3px;
+  font-size: clamp(14px, 1.16vw, 20px);
+  cursor: zoom-in;
+}
+#tags .tag b {
+  color: var(--lab-gold);
+  font: 600 1.14em/1 var(--num);
+  font-variant-numeric: tabular-nums;
+}
+#tags .tag span {
+  display: inline;
+  font: inherit;
+  color: inherit;
+  letter-spacing: 0.05em;
+}
+#tags .tag svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+  stroke: var(--lab-gold);
+  stroke-width: 1.3;
+  fill: none;
+}
+#tags path {
+  opacity: 0.77;
+}
+#tags circle:first-child {
+  fill: var(--lab-gold);
+  stroke: #29221b;
+}
+#tags circle + circle,
+#tags[data-compact] .tag span {
+  display: none;
+}
+#tags .tag:is(:hover, :focus-visible) {
+  border-color: var(--lab-gold);
+  background: #1a2328;
+}
+#tags .tag[aria-pressed='true'] {
+  background: var(--lab-gold);
+  color: #101618;
+  border-color: var(--lab-gold);
+  cursor: zoom-out;
+}
+#tags .tag[aria-pressed='true'] b {
+  color: inherit;
+}
+#tags .tag:is(:hover, :focus-visible, [aria-pressed='true']) circle + circle {
+  display: block;
+}
+#tags .tag:is(:hover, :focus-visible, [aria-pressed='true']) path,
+body[data-contrast] #tags path {
+  opacity: 1;
+  stroke-width: 2;
+}
+body[data-large] #tags .tag {
+  font-size: clamp(16px, 1.3vw, 22px);
+}
+body[data-contrast] #tags .tag:not([aria-pressed='true']) {
+  background: #090d11;
+  border-color: var(--lab-paper);
+}
+
+@media (max-height: 760px), (max-width: 980px) {
+  body[data-mode='lab'] {
+    --lab-gap: 12px;
+    --lab-top: calc(var(--safe-top, 0px) + 66px);
+    --lab-rail: 42px;
+  }
+  #lab {
+    padding: 12px 16px;
+  }
+  #lab .labtitle {
+    height: 30px;
+  }
+  #lab .labtitle h2 {
+    font-size: 1.1em;
+  }
+  #labswitch {
+    margin: 9px 0;
+  }
+  #lab .range {
+    margin-top: 6px;
+  }
+  #lab .row {
+    height: 39px;
+  }
+  #lab .solid {
+    min-height: 39px;
+  }
+  #labSlow,
+  #disassemble {
+    margin: 6px 0;
+  }
+}
+@media (max-height: 520px), (max-width: 800px) {
+  body[data-mode='lab'] {
+    --lab-gap: 9px;
+    --lab-side: clamp(242px, 34vw, 290px);
+    --lab-rail: 40px;
+    --lab-font: 13px;
+  }
+  body[data-mode='lab'][data-large] {
+    --lab-font: 14px;
+  }
+  #lab {
+    padding: 10px 13px;
+  }
+  #lab .lab-number,
+  #which {
+    font-size: 16px;
+  }
+  #lab .lab-number {
+    height: 30px;
+  }
+  #lab .labtitle {
+    height: 27px;
+  }
+  #labReset {
+    width: 32px;
+    height: 32px;
+  }
+  #labswitch {
+    position: sticky;
+    top: -10px;
+    z-index: 1;
+    background: #14191c;
+  }
+  #labviews {
+    gap: 0;
+    padding: 2px;
+  }
+  #labviews #labFold {
+    gap: 0.45em;
+  }
+  body[data-folded] #assemblyHead {
+    padding: 4px 0 0 11px;
+  }
+  #assemblyHead span {
+    margin-top: 2px;
+    font-size: 11px;
+  }
+  #assemblyHead::before {
+    width: 19px;
+    height: 19px;
+  }
+  body[data-folded] #lab #labels {
+    height: 36px;
+    padding: 0 10px;
+  }
+  body[data-folded] #assemblyCaption:not([data-selected]) {
+    display: none;
+  }
+  body[data-folded] #assemblyCaption[data-selected] {
+    gap: 10px;
+    bottom: calc(var(--lab-foot) + var(--lab-rail) + 6px);
+    padding: 8px 12px;
+    font-size: 1em;
+  }
+  #featureCaption {
+    line-height: 1.55;
+  }
+  #lab #unfocus {
+    padding: 0 9px;
+  }
+  body[data-folded] #tags {
+    padding-top: calc(var(--lab-top) + 54px);
+  }
+  body[data-folded] #tags[data-focused] {
+    padding-bottom: calc(var(--lab-foot) + var(--lab-rail) + 83px);
+  }
+}
+@media (max-width: 530px) and (orientation: landscape) {
+  body[data-mode='lab'] {
+    --lab-side: 222px;
+  }
+  #which {
+    min-width: 0;
+  }
+}
+@media (max-width: 700px) and (orientation: portrait), (max-width: 460px) {
+  body[data-mode='lab']:not([data-folded], [data-clean]) {
+    --lab-right: 0px;
+    --lab-below: min(47dvh, 436px);
+  }
+  #lab {
+    top: auto;
+    left: var(--lab-gap);
+    bottom: var(--lab-foot);
+    width: auto;
+    height: calc(var(--lab-below) - var(--lab-foot));
+    max-height: none;
+  }
+  #labFold::after {
+    transform: rotate(135deg);
+  }
+  #labFold[aria-expanded='false']::after {
+    transform: rotate(-45deg);
+  }
+  #lab .labfoot:has(#labPlay:not([hidden])) {
+    grid-template-columns: 1fr 1fr;
+  }
+  #lab .lab-number {
+    padding: 0 6px;
+    gap: 3px;
+  }
+  #lab .lab-number input {
+    width: 4.5ch;
+  }
+  #lab .lab-number span {
+    width: 1.2em;
+  }
+  #lab .range > div {
+    gap: 2px;
+  }
+}
+@media (min-width: 380px) and (max-width: 700px) and (orientation: portrait) {
+  #lab :is(#foil, #mech) [data-controls] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 15px;
+  }
+}
+@media (max-width: 370px), (max-width: 650px) and (orientation: landscape) {
+  #labviews #labFold::after {
+    display: none;
+  }
+  #labviews #labFold {
+    font-size: 0.92em;
+  }
+}
+@media (max-height: 400px) {
+  body[data-folded] #assemblyHead span {
+    display: none;
+  }
+  body[data-folded] #tags {
+    padding-top: calc(var(--lab-top) + 42px);
+  }
+  body[data-folded] #tags[data-focused] {
+    padding-bottom: calc(var(--lab-foot) + var(--lab-rail) + 62px);
+  }
+}
